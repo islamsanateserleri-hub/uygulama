@@ -53,6 +53,9 @@ namespace HikayeStudyo
             { "onizleme_goruntu", "onizleme_goruntu: bolum_2 7 3", "Hikayeyi 7. satırdan oynatır, 3 sn sonra ekran görüntüsünü ekran.png'ye alır, ekran.json yazar" },
             { "kayit_durumu", "kayit_durumu", "kayit_durumu.json: kayıt durumu, video yolu, ses raporu" },
             { "kota", "kota", "Bugünkü Gemini ses isteği sayacı" },
+            { "otomatik_yaz", "otomatik_yaz: [konu]", "Gemini ile yeni, öncekilerden farklı komik bir hikaye yazar, doğrular (hata varsa 3 kez düzelttirir) ve projeye ekler; ilerleme sonuc.txt, sonuç otomatik_son.json" },
+            { "youtube_yukle", "youtube_yukle: son [liste_disi|gizli|herkese]", "Son kaydedilen videoyu (ya da Videolar/Hikaye altındaki klasör adını) YouTube'a yükler; varsayılan liste dışı" },
+            { "youtube_durum", "youtube_durum", "YouTube bağlantısı ve yükleme geçmişi; youtube.json" },
             { "kilavuz_yaz", "kilavuz_yaz", "Docs/HikayeSozdizimi.md, CLAUDE.md, GEMINI.md dosyalarını yeniden yazar" },
         };
 
@@ -67,7 +70,7 @@ namespace HikayeStudyo
             Append("sonuc.txt", Stamp() + " Unity hazır (derleme yüklendi).");
         }
 
-        static string Stamp() { return System.DateTime.Now.ToString("HH:mm:ss"); }
+        internal static string Stamp() { return System.DateTime.Now.ToString("HH:mm:ss"); }
 
         internal static void Append(string file, string line)
         {
@@ -253,12 +256,15 @@ namespace HikayeStudyo
                     return "kayit_durumu.json yazıldı: " + KayitTakip.Durum;
                 case "kota": return GeminiSes.KotaMetni();
                 case "kilavuz_yaz": return StudyoKilavuz.Yaz();
+                case "otomatik_yaz": return OtomatikYazar.Baslat(arg);
+                case "youtube_yukle": return YouTubeYukle.KomuttanYukle(arg);
+                case "youtube_durum": return YouTubeYukle.DurumYaz();
             }
             return "bilinmeyen komut: " + cmd + " (komut_listele ile bak)";
         }
 
         // hikaye_yaz: <ad>  -> HikayeKomut/hikaye_<ad>.txt dogrulanir; hata yoksa projeye yazilir
-        static string HikayeYaz(string arg)
+        internal static string HikayeYaz(string arg)
         {
             string ad = arg.Trim();
             if (ad.EndsWith(".txt")) ad = ad.Substring(0, ad.Length - 4);
@@ -320,7 +326,7 @@ namespace HikayeStudyo
             return "tamam (" + kaynak + "): " + hata + " hata, " + (sorunlar.Count - hata) + " uyarı → dogrulama.json";
         }
 
-        static string KarakterListele()
+        internal static string KarakterListele()
         {
             var lib = Kutuphane();
             var sb = new StringBuilder("{\n");
@@ -352,7 +358,7 @@ namespace HikayeStudyo
             return "karakterler.json yazıldı";
         }
 
-        static string MekanListele()
+        internal static string MekanListele()
         {
             var lib = Kutuphane();
             var sb = new StringBuilder("{\n");
