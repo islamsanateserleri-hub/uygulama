@@ -3,6 +3,13 @@
 Tek güncel kayıt dosyası. Her işlem, test sonucu ve hata buraya eklenir; kısa tut, eskiyi `_Arsiv/`ye taşı.
 26 Kas 03:30 öncesinin TAM günlüğü: `_Arsiv/DURUM_26Kas_0330_oncesi.md` (yalnız gerekirse bak).
 
+## 29 KASIM 02:00 (yerel): BLENDER İKİ KARAKTERLİ SAHNE (deneme_3d, hazır Gemini sesleri, kota harcanmadı)
+- Akış: `plan_yap.py` (bulutta: sesler -> zamanlama + Türkçe harf->ağız şekli AA_VI_* dudak anahtarları; iç ses satırında ağız kapalı) -> `sahne2.py -- kontrol|video` (cihazda Blender, Unity "Hikaye/Harici Calistir" + harici.txt) -> `birlestir.py` (bulutta ffmpeg: ses adelay+amix+loudnorm -16 LUFS, ASS altyazı).
+- sahne2.py: Rocketbox Male_Child_01 + Female_Adult_05 (_facial: 15 viseme + ARKit şekilleri). Hareket: karakter başına görünmez vekil iskelet, NLA şeritleri (temel bekleme + satır başına duyguya göre konuşma/dinleme klibi, 6-10 kare geçiş), kemikler dünya uzayında kısıtla izler; vekil boy oranına ölçeklenir. Göz kırpma, duygu yüzü (kaş/göz/ağız köşesi), dinleyende hafif kaş tepkisi. Kamera: çapraz geniş plan (ikisi kadraja girene kadar geri çekilir) + satır başına omuz üstü / yakın / iç ses (yavaş yaklaşma), zaman çizelgesi işaretleriyle kesme, 180 derece kuralı.
+- OTOMATİK KALİTE DENETİMİ (kalite.json; hata varsa video ÇİZİLMEZ): yüz kadrajda, yüz önünde engel (ışın), yüz kameraya dönük, genis planda ikisi de kadrajda, T-poz, hareket aktarımı (baş yönü farkı), karşısındakine bakıyor, dudak şekilleri var, ayaklar yerde. Bulunup düzeltilenler: çocuk 18,6 cm havadaydı (ayak düzeltmesi), geniş planda karakterler kadraj dışındaydı, banyo/balo salonu HDRI'ı (ev odası tercih listesi: lythwood_room), parlak plastik deri/kumaş.
+- Kontrol kareleri: BlenderDeneme/kontrol_ornek.jpg. Hız: EEVEE 32 örnek ~4,4 sn/kare (2 karakter), 459 kare ~34 dk. VİDEO ÇİZİLİYOR (02:01'de başladı); bitince birlestir.py ile ses+altyazı eklenecek. Altyazı/ses birleştirici küçük parçayla DENENDİ (altyazı görünüyor).
+- AÇIK: dudak eşlemesi harf dağıtma yöntemi (gerçek fonem zamanlaması değil) — videoda izlenip değerlendirilecek. Saç kenarı EEVEE'de kırık görünebilir.
+
 ## 28 KASIM GECE (23:00–23:35): BLENDER FİLM TESTİ + HIZ ÖLÇÜMÜ + OTOMATİK KANAL ALTYAPISI
 - Blender 5.3 (Unity "Hikaye/Harici Calistir" ile başlatılır; Unreal'ı BAŞLATMA). Betik: BlenderDeneme/sahne.py `-- still|anim N [cycles|eevee]`.
 - ÖLÇÜLDÜ: Cycles (CPU) 35 sn/kare; EEVEE (Vega iGPU, 48 örnek) 6,0 sn/kare (ilk kare 14 sn, gölgelendirici derleme). Görüntü kalitesi neredeyse aynı (karşılaştırma videosu kullanıcıya gönderildi). 1 dk video EEVEE ile ~2,4 saat → örnek sayısı düşürülerek daha da hızlanabilir (DENENMEDİ).
