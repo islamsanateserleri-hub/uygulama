@@ -69,8 +69,12 @@ try:
 
     # --- karakter
     bpy.ops.import_scene.fbx(filepath=KARAKTER, automatic_bone_orientation=False)
-    arm = next(o for o in bpy.context.scene.objects if o.type == "ARMATURE")
     meshes = [o for o in sc.objects if o.type == "MESH"]
+    # Mesh'i gercekten bukan iskeleti sec (dosyada birden cok iskelet olabilir)
+    hedefler = [m.object for o in meshes for m in o.modifiers if m.type == "ARMATURE" and m.object]
+    armlar = [o for o in sc.objects if o.type == "ARMATURE"]
+    arm = hedefler[0] if hedefler else armlar[0]
+    log("iskeletler %s, bukan %s, mesh %d" % ([a.name for a in armlar], sorted(set(h.name for h in hedefler)), len(meshes)))
     bpy.context.view_layer.update()
     def kemik(ad):
         for b in arm.pose.bones:
@@ -104,19 +108,52 @@ try:
                     if "Roughness" in bsdf.inputs: bsdf.inputs["Roughness"].default_value = 0.55
 
     # --- hareket (Rocketbox konusma jesti, ayni iskelet)
+    # Eylem aktarimi Blender 5'te uygulanmadi; bunun yerine hareketli iskelet sahnede gizli kalir,
+    # karakterin kemikleri ayni adli kemikleri kisitlarla izler.
     try:
         once = set(sc.objects)
         bpy.ops.import_scene.fbx(filepath=HAREKET, automatic_bone_orientation=False)
         yeni = [o for o in sc.objects if o not in once]
-        harm = next((o for o in yeni if o.type == "ARMATURE" and o.animation_data and o.animation_data.action), None)
+        harm = next((o for o in yeni if o.type == "ARMATURE"), None)
+        for o in yeni:
+            if o is not harm: bpy.data.objects.remove(o, do_unlink=True)
         if harm:
-            arm.animation_data_create(); arm.animation_data.action = harm.animation_data.action
-            fr = harm.animation_data.action.frame_range; log("hareket kare araligi %s" % (tuple(fr),))
-        for o in yeni: bpy.data.objects.remove(o, do_unlink=True)
+            # iskelet zaten cizilmez; gizlenirse hareketi hesaplanmiyor (kollar acik kaliyordu)
+            if abs(arm.scale.x - 0.01) < 1e-6: harm.scale = arm.scale
+            harm.location = arm.location; harm.rotation_euler = arm.rotation_euler
+            if harm.animation_data and harm.animation_data.action:
+                act = harm.animation_data.action
+                fr = act.frame_range; log("hareket kare araligi %s" % (tuple(fr),))
+                try:
+                    slots = list(getattr(act, "slots", []))
+                    log("slot sayisi %d, secili %s" % (len(slots), getattr(harm.animation_data, "action_slot", None)))
+                    if slots and getattr(harm.animation_data, "action_slot", None) is None:
+                        harm.animation_data.action_slot = slots[0]
+                    n = 0
+                    for L in getattr(act, "layers", []):
+                        for st in L.strips:
+                            for cb in st.channelbags: n += len(cb.fcurves)
+                    log("egri sayisi %d" % n)
+                except Exception: log("slot hatasi " + traceback.format_exc())
+            adlar = {b.name: b for b in harm.pose.bones}
+            eslesen = 0
+            for b in arm.pose.bones:
+                if b.name in adlar:
+                    c = b.constraints.new("COPY_ROTATION"); c.target = harm; c.subtarget = b.name
+                    c.target_space = "WORLD"; c.owner_space = "WORLD"
+                    if b.parent is None or "pelvis" in b.name.lower():
+                        c2 = b.constraints.new("COPY_LOCATION"); c2.target = harm; c2.subtarget = b.name
+                        c2.target_space = "WORLD"; c2.owner_space = "WORLD"
+                    eslesen += 1
+            log("eslesen kemik %d / %d (ornek: %s | %s)" % (eslesen, len(arm.pose.bones), arm.pose.bones[1].name, list(adlar)[1] if len(adlar) > 1 else "-"))
     except Exception:
         log("hareket eklenemedi " + traceback.format_exc())
-    sc.frame_set(1); bpy.context.view_layer.update()
+    sc.frame_set(120); bpy.context.view_layer.update()
     bas = kemik("head") or Vector((0, 0, 1.7))
+    try:
+        e1 = kemik("l hand"); sc.frame_set(300); bpy.context.view_layer.update(); e2 = kemik("l hand"); sc.frame_set(120); bpy.context.view_layer.update()
+        log("sol el kare120 %s kare300 %s" % (tuple(round(x,2) for x in e1), tuple(round(x,2) for x in e2)))
+    except Exception: log('el olcumu yok')
 
     # karakterin baktigi yon: topuk -> ayak ucu
     def yon():
@@ -165,10 +202,11 @@ try:
     isik("Kenar", bas - ileri * 1.6 - sag * 1.2 + Vector((0, 0, 0.6)), 380, (0.6, 0.75, 1.0), 0.8)
 
     # --- kamera: dikey 9:16, gogus ustu plan, sig alan derinligi
-    cam = bpy.data.cameras.new("Kamera"); cam.lens = 55
+    cam = bpy.data.cameras.new("Kamera"); cam.lens = 50
     co = bpy.data.objects.new("Kamera", cam); sc.collection.objects.link(co); sc.camera = co
-    hedef = bas + Vector((0, 0, -0.18))
-    co.location = hedef + ileri * 1.9 + sag * 0.35 + Vector((0, 0, 0.05))
+    # bel ustu plan: bas kadrajin ust ucte birinde, ustte bosluk kalsin
+    hedef = bas + Vector((0, 0, -0.42))
+    co.location = hedef + ileri * 2.9 + sag * 0.55 + Vector((0, 0, 0.12))
     co.rotation_euler = (hedef - co.location).to_track_quat("-Z", "Y").to_euler()
     cam.dof.use_dof = True; cam.dof.focus_distance = (bas - co.location).length; cam.dof.aperture_fstop = 2.0
     cam.sensor_fit = "VERTICAL"
@@ -185,13 +223,18 @@ try:
     sc.render.film_transparent = False
 
     if MOD == "still":
-        sc.frame_set(12)
+        sc.frame_set(300)
         sc.render.image_settings.file_format = "PNG"
         sc.render.filepath = os.path.join(CIKTI, "kare.png")
         t0 = time.time(); bpy.ops.render.render(write_still=True)
         log("TEK KARE BITTI: %.1f sn" % (time.time() - t0))
     else:
-        sc.frame_start = 1; sc.frame_end = KARE; sc.render.fps = 24
+        sc.frame_start = 120; sc.frame_end = 119 + KARE; sc.render.fps = 24; sc.cycles.samples = 40
+        # yavas kamera yaklasmasi (sinematik)
+        bas_konum = co.location.copy()
+        co.keyframe_insert("location", frame=120)
+        co.location = bas_konum + (hedef - bas_konum).normalized() * 0.35
+        co.keyframe_insert("location", frame=119 + KARE)
         sc.render.image_settings.file_format = "FFMPEG"
         sc.render.ffmpeg.format = "MPEG4"; sc.render.ffmpeg.codec = "H264"; sc.render.ffmpeg.constant_rate_factor = "HIGH"
         sc.render.filepath = os.path.join(CIKTI, "video_")
