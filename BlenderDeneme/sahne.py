@@ -235,9 +235,9 @@ try:
         co.keyframe_insert("location", frame=120)
         co.location = bas_konum + (hedef - bas_konum).normalized() * 0.35
         co.keyframe_insert("location", frame=119 + KARE)
-        sc.render.image_settings.file_format = "FFMPEG"
-        sc.render.ffmpeg.format = "MPEG4"; sc.render.ffmpeg.codec = "H264"; sc.render.ffmpeg.constant_rate_factor = "HIGH"
-        sc.render.filepath = os.path.join(CIKTI, "video_")
+        # Blender 5'te FFMPEG secenegi tasindi; kareler PNG yazilir, video sonra birlestirilir
+        sc.render.image_settings.file_format = "PNG"
+        sc.render.filepath = os.path.join(CIKTI, "kareler", "k_")
         t0 = time.time(); bpy.ops.render.render(animation=True)
         log("VIDEO BITTI: %d kare %.1f sn" % (KARE, time.time() - t0))
     bpy.ops.wm.save_as_mainfile(filepath=os.path.join(CIKTI, "sahne.blend"))
