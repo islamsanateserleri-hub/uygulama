@@ -1,5 +1,5 @@
 # Hikaye Studyosu - Blender karelerini sesle ve altyaziyla videoya birlestirir (ffmpeg)
-# Kullanim: python birlestir.py <plan.json> <kare klasoru> <ses klasoru> <cikti.mp4>
+# Kullanim: python birlestir.py <plan.json> <kare klasoru | ham video> <ses klasoru> <cikti.mp4>
 # - Her satirin sesi plandaki baslangic karesinde baslar (adelay), hepsi tek parcada karisir, -16 LUFS'a yakin normalize edilir.
 # - Altyazi: ASS (kalin, beyaz, siyah kenar, alt-orta, dikey videoda guvenli bolgede). Ic ses italik.
 import json, os, subprocess, sys
@@ -22,7 +22,8 @@ def main():
             b = (s["bas"] - 1) / fps; e = (s["son"] + 6) / fps
             stil = "Ic" if s["tur"] == "ic" else "Konusma"
             f.write("Dialogue: 0,%s,%s,%s,%s,0,0,0,,%s\n" % (zaman(b), zaman(e), stil, s["kim"], s["altyazi"].replace("\n", " ")))
-    girdi = ["-framerate", str(fps), "-start_number", "1", "-i", os.path.join(kareler, "k_%04d.png")]
+    if os.path.isfile(kareler): girdi = ["-i", kareler]   # cihazda paketlenmis ham video (mkv)
+    else: girdi = ["-framerate", str(fps), "-start_number", "1", "-i", os.path.join(kareler, "k_%04d.png")]
     filtre = []; etiket = []
     for i, s in enumerate(plan["satirlar"]):
         girdi += ["-i", os.path.join(sesler, s["ses"])]
