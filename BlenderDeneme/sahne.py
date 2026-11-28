@@ -1,12 +1,15 @@
 # Hikaye Studyosu - Blender Cycles film karesi denemesi (ekran karti gerekmez, islemciyle cizer)
 # Kullanim: blender.exe -b -P sahne.py -- still     (tek kare)
 #           blender.exe -b -P sahne.py -- anim 60   (60 karelik video)
+#           ucuncu deger motor: cycles (varsayilan, islemci) | eevee (hizli, grafik cipi) -> cikti_eevee/
 import bpy, sys, os, json, time, math, urllib.request, traceback
 from mathutils import Vector
 
 KOK = os.path.dirname(os.path.abspath(__file__))
 PROJE = os.path.dirname(KOK)
-CIKTI = os.path.join(KOK, "cikti"); os.makedirs(CIKTI, exist_ok=True)
+_av = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
+MOTOR = _av[2].lower() if len(_av) > 2 else "cycles"
+CIKTI = os.path.join(KOK, "cikti" if MOTOR == "cycles" else "cikti_" + MOTOR); os.makedirs(CIKTI, exist_ok=True)
 VARLIK = os.path.join(KOK, "varlik"); os.makedirs(VARLIK, exist_ok=True)
 LOG = os.path.join(KOK, "log.txt")
 argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else ["still"]
@@ -212,10 +215,23 @@ try:
     cam.sensor_fit = "VERTICAL"
 
     # --- cizim ayarlari
-    sc.render.engine = "CYCLES"; sc.cycles.device = "CPU"
-    sc.cycles.samples = 64; sc.cycles.use_adaptive_sampling = True; sc.cycles.use_denoising = True
-    try: sc.cycles.denoiser = "OPENIMAGEDENOISE"
-    except Exception: pass
+    if MOTOR == "eevee":
+        for ad in ("BLENDER_EEVEE", "BLENDER_EEVEE_NEXT"):
+            try: sc.render.engine = ad; break
+            except Exception: pass
+        ee = sc.eevee
+        for k, v in (("taa_render_samples", 48), ("use_raytracing", True), ("use_shadows", True),
+                     ("shadow_ray_count", 2), ("shadow_step_count", 8), ("use_gtao", True), ("fast_gi_method", "GLOBAL_ILLUMINATION")):
+            try: setattr(ee, k, v)
+            except Exception: pass
+        try: ee.ray_tracing_options.resolution_scale = "1"
+        except Exception: pass
+        log("motor " + sc.render.engine)
+    else:
+        sc.render.engine = "CYCLES"; sc.cycles.device = "CPU"
+        sc.cycles.samples = 64; sc.cycles.use_adaptive_sampling = True; sc.cycles.use_denoising = True
+        try: sc.cycles.denoiser = "OPENIMAGEDENOISE"
+        except Exception: pass
     sc.render.resolution_x = 1080; sc.render.resolution_y = 1920; sc.render.resolution_percentage = 100
     sc.view_settings.view_transform = "AgX"
     try: sc.view_settings.look = "AgX - Medium High Contrast"
@@ -229,7 +245,8 @@ try:
         t0 = time.time(); bpy.ops.render.render(write_still=True)
         log("TEK KARE BITTI: %.1f sn" % (time.time() - t0))
     else:
-        sc.frame_start = 120; sc.frame_end = 119 + KARE; sc.render.fps = 24; sc.cycles.samples = 40
+        sc.frame_start = 120; sc.frame_end = 119 + KARE; sc.render.fps = 24
+        if MOTOR != "eevee": sc.cycles.samples = 40
         # yavas kamera yaklasmasi (sinematik)
         bas_konum = co.location.copy()
         co.keyframe_insert("location", frame=120)

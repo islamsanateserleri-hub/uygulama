@@ -234,7 +234,7 @@ namespace HikayeStudyo
                 req.downloadHandler = new DownloadHandlerBuffer();
                 req.SetRequestHeader("Content-Type", "application/json");
                 req.SetRequestHeader("x-goog-api-key", key);
-                req.timeout = 180;
+                req.timeout = 600;   // dusunen modeller uzun istemde 3 dakikayi asabiliyor
                 var op = req.SendWebRequest();
                 while (!op.isDone) await Task.Delay(100);
                 string body = req.downloadHandler != null ? req.downloadHandler.text : "";

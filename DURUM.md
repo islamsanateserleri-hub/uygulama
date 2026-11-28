@@ -3,6 +3,15 @@
 Tek güncel kayıt dosyası. Her işlem, test sonucu ve hata buraya eklenir; kısa tut, eskiyi `_Arsiv/`ye taşı.
 26 Kas 03:30 öncesinin TAM günlüğü: `_Arsiv/DURUM_26Kas_0330_oncesi.md` (yalnız gerekirse bak).
 
+## 28 KASIM GECE (23:00–23:35): BLENDER FİLM TESTİ + HIZ ÖLÇÜMÜ + OTOMATİK KANAL ALTYAPISI
+- Blender 5.3 (Unity "Hikaye/Harici Calistir" ile başlatılır; Unreal'ı BAŞLATMA). Betik: BlenderDeneme/sahne.py `-- still|anim N [cycles|eevee]`.
+- ÖLÇÜLDÜ: Cycles (CPU) 35 sn/kare; EEVEE (Vega iGPU, 48 örnek) 6,0 sn/kare (ilk kare 14 sn, gölgelendirici derleme). Görüntü kalitesi neredeyse aynı (karşılaştırma videosu kullanıcıya gönderildi). 1 dk video EEVEE ile ~2,4 saat → örnek sayısı düşürülerek daha da hızlanabilir (DENENMEDİ).
+- KUSUR (görüldü): konuşma hareketinde kollar neredeyse hiç oynamıyor (gestic_talk 120–180 aralığı sakin olabilir ya da kol aktarımı zayıf; İNCELENMEDİ). Ses, dudak, altyazı yok.
+- Kullanıcı isteği: YouTube'a otomatik komik video kanalı. Kullanıcı sonra: "ÖNCE uygulama düzgün çalışsın, videolar hatasız olsun" → YouTube BEKLİYOR, hiçbir şey yüklenmeyecek.
+- Yazıldı (derleme 0 hata): Editor/OtomatikYazar.cs (`otomatik_yaz: [konu]`, Gemini metin modeli `gemini-flash-latest`, doğrulayıcı + 3 düzeltme, tekrar yasağı, otomatik_gecmis.txt) — İLK DENEME 180 sn zaman aşımı; süre 600 sn yapıldı, CİHAZA YÜKLENİP DENENMEDİ. Editor/YouTubeYukle.cs (`youtube_yukle`, `youtube_durum`, OAuth masaüstü + PKCE, varsayılan liste dışı, containsSyntheticMedia) — DENENMEDİ (kullanıcının Google Cloud istemcisi gerekiyor).
+- YouTube kuralı (Temmuz 2026): şablon/tekrar eden yapay zekâ içeriği para kazanamaz → her video farklı olmalı. API varsayılanı günde 100 videos.insert.
+- SIRADAKİ: Blender'da iki karakterli gerçek sahne (ses + altyazı + dudak + kamera kesmeleri) + otomatik kalite denetimi (kadraj, yüz görünürlüğü, T-poz, engel, ses/altyazı).
+
 ## 28 KASIM AKŞAM: UNREAL + METAHUMAN DENEMESİ
 - Kullanıcı Unreal 5.8.4 kurdu (C:\Program Files\Epic Games\UE_5.8). Disk: KutuphaneHam ve Build silindi, ~31 GB açıldı.
 - Unreal penceresi uzaktan kontrol listesinde çıkmıyor; Unity köprüsünden 'Hikaye/Unreal Calistir' (Editor/UnrealKopru.cs) ile UnrealDeneme projesi Python betiğiyle başlatılıyor.
