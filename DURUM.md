@@ -7,7 +7,9 @@ Tek güncel kayıt dosyası. Her işlem, test sonucu ve hata buraya eklenir; kı
 - Kullanıcı Google Cloud'u kurdu: proje hikaye-studyosu-516202, YouTube Data API v3 etkin, OAuth istemcisi (Masaüstü), izin ekranı Harici + TEST modu (test kullanıcısı: kanalın Gmail'i). Branding doldurulmadığı için "Uygulamayı yayınla" gri → test modunda yenileme jetonu ~7 günde düşer, haftada bir "YouTube'a bağlan" gerekir (Branding doldurulup yayınlanırsa kalkar).
 - Bulunan hata (düzeltildi): tarayıcı jeton alınmadan "bağlandı" diyordu; elle kopyalanan gizli anahtar geçersizdi (invalid_client). Artık önce jeton, sonra gerçek sonuç; pencereye "JSON dosyasından yükle" eklendi (kullanıcı bununla bağladı).
 - `youtube_yukle: gizli_kedi_20261129 liste_disi` → https://youtu.be/rKq6EeHhPEo (LİSTE DIŞI, 45 MB, 5 sn'de yüklendi). Yayın klasörü: <proje>/Yayin/<bolum>/video.mp4 + aciklama.txt.
-- SIRADAKİ: kullanıcı onayı → herkese açık + otomatik takvim (karar bekliyor: ücretsiz 2-3 günde 1 / ücretli ses her gün).
+- Kullanıcı: "Herkese açık olsun" → varsayılan gizlilik artık HERKESE. youtube.upload yetkisi var olan videonun gizliliğini değiştiremediği için Gizli Kedi herkese açık olarak yeniden yüklendi: https://youtu.be/GMUiT1MpZJI (public). Liste dışı kopya (rKq6EeHhPEo) duruyor; silinmesi kullanıcıya önerildi (yetkimiz yok).
+- TikTok/Instagram soruldu: TikTok denetimsiz uygulama yalnız GİZLİ paylaşabilir (herkese açık için TikTok denetimi gerekir); Instagram Reels API ile mümkün: profesyonel hesap + (yerel dosya yükleme için) Facebook Sayfası + Meta uygulaması, yalnız kendi hesabına yayın için inceleme gerekmiyor, günde 100 gönderi.
+- SIRADAKİ: otomatik takvim (sıklık kararı bekliyor: ücretsiz 2-3 günde 1 / ücretli ses her gün).
 
 ## 29 KASIM 05:40 (yerel): İLK 1 DK KOMİK VİDEO "GİZLİ KEDİ" (kullanıcı istedi) — GÖNDERİLDİ
 - Hikâye: BlenderDeneme/hikayeler/gizli_kedi.txt (Anne+Baba, 16 satır), Unity hikaye_yaz ile doğrulandı (0 hata; projede Assets/Resources/Hikayeler/gizli_kedi.txt).

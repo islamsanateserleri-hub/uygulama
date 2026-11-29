@@ -54,7 +54,7 @@ namespace HikayeStudyo
             { "kayit_durumu", "kayit_durumu", "kayit_durumu.json: kayıt durumu, video yolu, ses raporu" },
             { "kota", "kota", "Bugünkü Gemini ses isteği sayacı" },
             { "otomatik_yaz", "otomatik_yaz: [konu]", "Gemini ile yeni, öncekilerden farklı komik bir hikaye yazar, doğrular (hata varsa 3 kez düzelttirir) ve projeye ekler; ilerleme sonuc.txt, sonuç otomatik_son.json" },
-            { "youtube_yukle", "youtube_yukle: son [liste_disi|gizli|herkese]", "Son kaydedilen videoyu (ya da Videolar/Hikaye altındaki klasör adını) YouTube'a yükler; varsayılan liste dışı" },
+            { "youtube_yukle", "youtube_yukle: son [herkese|liste_disi|gizli]", "Son videoyu (Yayin/ ya da Videolar/Hikaye altındaki klasör adını) YouTube'a yükler; varsayılan herkese açık" },
             { "youtube_durum", "youtube_durum", "YouTube bağlantısı ve yükleme geçmişi; youtube.json" },
             { "kilavuz_yaz", "kilavuz_yaz", "Docs/HikayeSozdizimi.md, CLAUDE.md, GEMINI.md dosyalarını yeniden yazar" },
         };

@@ -19,7 +19,7 @@ namespace HikayeStudyo
     //   3) "YouTube'a bağlan" -> tarayicida kendi hesabinla izin ver. Yenileme jetonu bu bilgisayarda (EditorPrefs) saklanir;
     //      hicbir anahtar proje dosyalarina/Git'e yazilmaz.
     // Kullanim:
-    //   youtube_yukle: son [liste_disi|gizli|herkese]    (varsayilan liste_disi)
+    //   youtube_yukle: son [herkese|liste_disi|gizli]    (varsayilan herkese)
     //   youtube_yukle: <Videolar/Hikaye altindaki klasor adi> [gizlilik]
     //   youtube_durum
     // Yuklenen klasorler HikayeKomut/youtube_gecmis.txt'ye yazilir; ayni klasor iki kez yuklenmez.
@@ -58,7 +58,7 @@ namespace HikayeStudyo
             if (!Bagli) return "HATA: YouTube bağlı değil (Hikaye > Otomatik Kanal > YouTube Ayarları)";
             var p = (arg ?? "").Split(new[] { ' ' }, System.StringSplitOptions.RemoveEmptyEntries);
             string hedef = p.Length > 0 ? p[0] : "son";
-            string giz = GizlilikCoz(p.Length > 1 ? p[1] : "liste_disi");
+            string giz = GizlilikCoz(p.Length > 1 ? p[1] : "herkese");   // kullanici karari (29 Kas): kanal buyusun, varsayilan herkese acik
             if (giz == null) return "HATA: gizlilik liste_disi, gizli ya da herkese olmalı";
             string klasor;
             if (hedef == "son") { klasor = SonYuklenmemis(); if (klasor == null) return "HATA: yüklenmemiş video klasörü yok: " + ProjeYayin + " / " + VideoKoku; }
@@ -382,7 +382,7 @@ namespace HikayeStudyo
                 using (new EditorGUI.DisabledScope(string.IsNullOrEmpty(id)))
                     if (GUILayout.Button("YouTube'a bağlan")) { EditorPrefs.SetString(KId, Temiz(id)); EditorPrefs.SetString(KSecret, Temiz(gizli)); Baglan(); }
                 using (new EditorGUI.DisabledScope(!Bagli || Mesgul))
-                    if (GUILayout.Button("Son videoyu yükle (liste dışı)")) Debug.Log("[YouTube] " + KomuttanYukle("son liste_disi"));
+                    if (GUILayout.Button("Son videoyu yükle (herkese açık)")) Debug.Log("[YouTube] " + KomuttanYukle("son herkese"));
                 if (Bagli && GUILayout.Button("Bağlantıyı kes")) BaglantiyiKes();
             }
             void OnInspectorUpdate() { Repaint(); }
