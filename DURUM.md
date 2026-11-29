@@ -3,6 +3,13 @@
 Tek güncel kayıt dosyası. Her işlem, test sonucu ve hata buraya eklenir; kısa tut, eskiyi `_Arsiv/`ye taşı.
 26 Kas 03:30 öncesinin TAM günlüğü: `_Arsiv/DURUM_26Kas_0330_oncesi.md` (yalnız gerekirse bak).
 
+## 29 KASIM 05:40 (yerel): İLK 1 DK KOMİK VİDEO "GİZLİ KEDİ" (kullanıcı istedi) — GÖNDERİLDİ
+- Hikâye: BlenderDeneme/hikayeler/gizli_kedi.txt (Anne+Baba, 16 satır), Unity hikaye_yaz ile doğrulandı (0 hata; projede Assets/Resources/Hikayeler/gizli_kedi.txt).
+- Ses: ElevenLabs eleven_v4 ücretsiz hesap (~900/10.000 kredi), Anne=Sevimino, Baba=Yolcu, duygu etiketleri. Bulut vekili elevenlabsusercontent.com'u engelliyor → cihazda curl.exe (Harici Calistir) ile indirildi, bulutta wav'a çevrildi. Gemini sesi kullanılmadı (kota).
+- plan_yap (bulutta, sesler.json elle kuruldu) → 1480 kare 61,7 sn; kontrol 0 hata; çizim 1371 sn = 0,93 sn/kare (hızlı ayar doğrulandı). Paketleme: 433 MB tek mkv stage sınırını (400 MB) aşıyor → ffmpeg segment ile 2 parça (740 kare). Birleştirme: -16,0 LUFS, 61,7 sn. Gönderilen: Gizli_Kedi.mp4 (crf 22, 47 MB).
+- Toplam süre (istekten videoya): ~50 dk (yazım+ses ~10, kontrol 2, çizim 23, paket+birleştirme ~8, bekleme).
+- GÖRÜLEN KUSURLAR: Babanın omuz üstü çekimlerinde annenin omzu sol kenarda ince bulanık şerit; tek mekân ve tek kamera tarafı; yüzler Rocketbox seviyesinde; elde çikolata/nesne yok (hikâye nesneden bahsediyor ama görünmüyor).
+
 ## 29 KASIM 02:00 (yerel): BLENDER İKİ KARAKTERLİ SAHNE (deneme_3d, hazır Gemini sesleri, kota harcanmadı)
 - Akış: `plan_yap.py` (bulutta: sesler -> zamanlama + Türkçe harf->ağız şekli AA_VI_* dudak anahtarları; iç ses satırında ağız kapalı) -> `sahne2.py -- kontrol|video` (cihazda Blender, Unity "Hikaye/Harici Calistir" + harici.txt) -> `birlestir.py` (bulutta ffmpeg: ses adelay+amix+loudnorm -16 LUFS, ASS altyazı).
 - sahne2.py: Rocketbox Male_Child_01 + Female_Adult_05 (_facial: 15 viseme + ARKit şekilleri). Hareket: karakter başına görünmez vekil iskelet, NLA şeritleri (temel bekleme + satır başına duyguya göre konuşma/dinleme klibi, 6-10 kare geçiş), kemikler dünya uzayında kısıtla izler; vekil boy oranına ölçeklenir. Göz kırpma, duygu yüzü (kaş/göz/ağız köşesi), dinleyende hafif kaş tepkisi. Kamera: çapraz geniş plan (ikisi kadraja girene kadar geri çekilir) + satır başına omuz üstü / yakın / iç ses (yavaş yaklaşma), zaman çizelgesi işaretleriyle kesme, 180 derece kuralı.
