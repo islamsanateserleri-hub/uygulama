@@ -55,6 +55,8 @@ namespace HikayeStudyo
             { "kota", "kota", "Bugünkü Gemini ses isteği sayacı" },
             { "otomatik_yaz", "otomatik_yaz: [konu]", "Gemini ile yeni, öncekilerden farklı komik bir hikaye yazar, doğrular (hata varsa 3 kez düzelttirir) ve projeye ekler; ilerleme sonuc.txt, sonuç otomatik_son.json" },
             { "youtube_yukle", "youtube_yukle: son [herkese|liste_disi|gizli]", "Son videoyu (Yayin/ ya da Videolar/Hikaye altındaki klasör adını) YouTube'a yükler; varsayılan herkese açık" },
+            { "instagram_yukle", "instagram_yukle: son", "Yayin/ altındaki son videoyu Instagram'a Reels olarak yükler (ya da klasör adı)" },
+            { "instagram_durum", "instagram_durum", "Instagram bağlantısı ve yükleme geçmişi; instagram.json" },
             { "youtube_durum", "youtube_durum", "YouTube bağlantısı ve yükleme geçmişi; youtube.json" },
             { "kilavuz_yaz", "kilavuz_yaz", "Docs/HikayeSozdizimi.md, CLAUDE.md, GEMINI.md dosyalarını yeniden yazar" },
         };
@@ -259,6 +261,8 @@ namespace HikayeStudyo
                 case "otomatik_yaz": return OtomatikYazar.Baslat(arg);
                 case "youtube_yukle": return YouTubeYukle.KomuttanYukle(arg);
                 case "youtube_durum": return YouTubeYukle.DurumYaz();
+                case "instagram_yukle": return InstagramYukle.KomuttanYukle(arg);
+                case "instagram_durum": return InstagramYukle.DurumYaz();
             }
             return "bilinmeyen komut: " + cmd + " (komut_listele ile bak)";
         }
