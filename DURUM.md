@@ -3,6 +3,12 @@
 Tek güncel kayıt dosyası. Her işlem, test sonucu ve hata buraya eklenir; kısa tut, eskiyi `_Arsiv/`ye taşı.
 26 Kas 03:30 öncesinin TAM günlüğü: `_Arsiv/DURUM_26Kas_0330_oncesi.md` (yalnız gerekirse bak).
 
+## 29 KASIM 06:41 (yerel): YOUTUBE BAĞLANDI, İLK YÜKLEME TAMAM
+- Kullanıcı Google Cloud'u kurdu: proje hikaye-studyosu-516202, YouTube Data API v3 etkin, OAuth istemcisi (Masaüstü), izin ekranı Harici + TEST modu (test kullanıcısı: kanalın Gmail'i). Branding doldurulmadığı için "Uygulamayı yayınla" gri → test modunda yenileme jetonu ~7 günde düşer, haftada bir "YouTube'a bağlan" gerekir (Branding doldurulup yayınlanırsa kalkar).
+- Bulunan hata (düzeltildi): tarayıcı jeton alınmadan "bağlandı" diyordu; elle kopyalanan gizli anahtar geçersizdi (invalid_client). Artık önce jeton, sonra gerçek sonuç; pencereye "JSON dosyasından yükle" eklendi (kullanıcı bununla bağladı).
+- `youtube_yukle: gizli_kedi_20261129 liste_disi` → https://youtu.be/rKq6EeHhPEo (LİSTE DIŞI, 45 MB, 5 sn'de yüklendi). Yayın klasörü: <proje>/Yayin/<bolum>/video.mp4 + aciklama.txt.
+- SIRADAKİ: kullanıcı onayı → herkese açık + otomatik takvim (karar bekliyor: ücretsiz 2-3 günde 1 / ücretli ses her gün).
+
 ## 29 KASIM 05:40 (yerel): İLK 1 DK KOMİK VİDEO "GİZLİ KEDİ" (kullanıcı istedi) — GÖNDERİLDİ
 - Hikâye: BlenderDeneme/hikayeler/gizli_kedi.txt (Anne+Baba, 16 satır), Unity hikaye_yaz ile doğrulandı (0 hata; projede Assets/Resources/Hikayeler/gizli_kedi.txt).
 - Ses: ElevenLabs eleven_v4 ücretsiz hesap (~900/10.000 kredi), Anne=Sevimino, Baba=Yolcu, duygu etiketleri. Bulut vekili elevenlabsusercontent.com'u engelliyor → cihazda curl.exe (Harici Calistir) ile indirildi, bulutta wav'a çevrildi. Gemini sesi kullanılmadı (kota).
