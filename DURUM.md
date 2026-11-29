@@ -3,6 +3,9 @@
 Tek güncel kayıt dosyası. Her işlem, test sonucu ve hata buraya eklenir; kısa tut, eskiyi `_Arsiv/`ye taşı.
 26 Kas 03:30 öncesinin TAM günlüğü: `_Arsiv/DURUM_26Kas_0330_oncesi.md` (yalnız gerekirse bak).
 
+## >>> YENİ HESAP / YENİ OTURUM: ÖNCE `BlenderDeneme/YENI_HESAP_DEVIR.md` OKU (29 Kas 08:15) <<<
+Orada: çalışan her şey, hesap değişince yapılacaklar (masaüstü uygulaması, GitHub, ElevenLabs bağlayıcısı, günlük görevi yeni hesapta yeniden kurma + görev metni), açık işler.
+
 ## 29 KASIM 08:05 (yerel): GÜNLÜK OTOMATİK KANAL KURULDU
 - Zamanlanmış görev "Günlük komik video (YouTube)" (trig_017DWmyLAq1GaTYCqm8ksm8B): her gün 14:37 İstanbul, bu bilgisayara bağlı, onaysız (auto) çalışır, bitince telefona bildirim. Kılavuz: BlenderDeneme/OTOMATIK_KANAL.md. İlk çalışma: 29 Kas 14:37.
 - Instagram ERTELENDİ: Meta Graph API Gezgini Chrome'da çöküyor, Edge'de "Uygulama aktif değil" (muhtemelen yanlış uygulama "hikaye studyosu" seçili; doğru olan "hikaye çalışması" 1912571696856480). Unity'de InstagramYukle.cs hazır (DENENMEDİ). Kullanıcı "şimdilik kalsın" dedi.
