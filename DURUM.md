@@ -3,6 +3,12 @@
 Tek güncel kayıt dosyası. Her işlem, test sonucu ve hata buraya eklenir; kısa tut, eskiyi `_Arsiv/`ye taşı.
 26 Kas 03:30 öncesinin TAM günlüğü: `_Arsiv/DURUM_26Kas_0330_oncesi.md` (yalnız gerekirse bak).
 
+## 29 KASIM 08:05 (yerel): GÜNLÜK OTOMATİK KANAL KURULDU
+- Zamanlanmış görev "Günlük komik video (YouTube)" (trig_017DWmyLAq1GaTYCqm8ksm8B): her gün 14:37 İstanbul, bu bilgisayara bağlı, onaysız (auto) çalışır, bitince telefona bildirim. Kılavuz: BlenderDeneme/OTOMATIK_KANAL.md. İlk çalışma: 29 Kas 14:37.
+- Instagram ERTELENDİ: Meta Graph API Gezgini Chrome'da çöküyor, Edge'de "Uygulama aktif değil" (muhtemelen yanlış uygulama "hikaye studyosu" seçili; doğru olan "hikaye çalışması" 1912571696856480). Unity'de InstagramYukle.cs hazır (DENENMEDİ). Kullanıcı "şimdilik kalsın" dedi.
+- ElevenLabs: kullanıcı 5$ Starter alacağını söyledi (ALINDIĞI DOĞRULANMADI). Ücretsiz kalan ~9.100 kredi ≈ 10 video.
+- Oyuncular: Anne (Female_Adult_05), Baba (Male_Adult_05), Adam (Male_Adult_08, DENENMEDİ — ilk otomatik çalışmada kontrol edilecek), Arda kullanılmıyor (çocuk sesi yok).
+
 ## 29 KASIM 06:41 (yerel): YOUTUBE BAĞLANDI, İLK YÜKLEME TAMAM
 - Kullanıcı Google Cloud'u kurdu: proje hikaye-studyosu-516202, YouTube Data API v3 etkin, OAuth istemcisi (Masaüstü), izin ekranı Harici + TEST modu (test kullanıcısı: kanalın Gmail'i). Branding doldurulmadığı için "Uygulamayı yayınla" gri → test modunda yenileme jetonu ~7 günde düşer, haftada bir "YouTube'a bağlan" gerekir (Branding doldurulup yayınlanırsa kalkar).
 - Bulunan hata (düzeltildi): tarayıcı jeton alınmadan "bağlandı" diyordu; elle kopyalanan gizli anahtar geçersizdi (invalid_client). Artık önce jeton, sonra gerçek sonuç; pencereye "JSON dosyasından yükle" eklendi (kullanıcı bununla bağladı).
