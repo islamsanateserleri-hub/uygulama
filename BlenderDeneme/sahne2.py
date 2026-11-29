@@ -471,20 +471,52 @@ try:
     for ad in ("BLENDER_EEVEE", "BLENDER_EEVEE_NEXT"):
         try: sc.render.engine = ad; break
         except Exception: pass
-    for kk, vv in (("taa_render_samples", 32), ("use_raytracing", True), ("use_shadows", True), ("shadow_ray_count", 2), ("shadow_step_count", 8)):
-        try: setattr(sc.eevee, kk, vv)
+    AYAR_ASIL = {"taa": 32, "rt": True, "mb": True, "png": 15, "golge_isin": 2, "golge_adim": 8}
+    # OLCULDU (29 Kas): taa 8 + golge 1/6 + hareket bulaniksiz + sikistirmasiz PNG = 0,9-1,0 sn/kare (asil 3,9-4,5),
+    # yakin planda SSIM 0,995, genis planda 0,986; yan yana bakinca fark gorulmuyor. Varsayilan budur; "kalite" ile asil ayar.
+    AYAR_HIZLI = {"taa": 8, "rt": True, "mb": False, "png": 0, "golge_isin": 1, "golge_adim": 6}
+    def ayar_uygula(a):
+        for kk, vv in (("taa_render_samples", a["taa"]), ("use_raytracing", a["rt"]), ("use_shadows", True),
+                       ("shadow_ray_count", a["golge_isin"]), ("shadow_step_count", a["golge_adim"])):
+            try: setattr(sc.eevee, kk, vv)
+            except Exception: pass
+        try: sc.render.use_motion_blur = a["mb"]; sc.render.motion_blur_shutter = 0.4
         except Exception: pass
+        sc.render.image_settings.file_format = "PNG"
+        try: sc.render.image_settings.compression = a["png"]
+        except Exception: pass
+    ayar_uygula(AYAR_ASIL if "kalite" in argv else AYAR_HIZLI)
     sc.view_settings.view_transform = "AgX"
     try: sc.view_settings.look = "AgX - Medium High Contrast"
-    except Exception: pass
-    try: sc.render.use_motion_blur = True; sc.render.motion_blur_shutter = 0.4
     except Exception: pass
 
     json.dump(KALITE, open(os.path.join(CIKTI, "kalite.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     bpy.ops.wm.save_as_mainfile(filepath=os.path.join(CIKTI, "sahne.blend"))
     log("KALITE: %d hata, %d uyari" % (KALITE["hata"], KALITE["uyari"]))
-    sc.render.image_settings.file_format = "PNG"
-    if MOD == "kontrol":
+    if MOD == "olcum":
+        # ayni 12 kareyi farkli ayarlarla ciz, sureleri olc (goruntu farki bulutta karsilastirilir)
+        A = dict(AYAR_ASIL)
+        varyant = [("H_taa12_golge1", {"png": 0, "mb": False, "taa": 12, "golge_isin": 1, "golge_adim": 6}),
+                   ("I_taa8_golge1", {"png": 0, "mb": False, "taa": 8, "golge_isin": 1, "golge_adim": 6})]
+        if len(argv) > 2 and argv[2] == "ai":   # asil ile en hizliyi baska bir planda karsilastir
+            varyant = [("A_asil", {}), varyant[1]]
+        if len(argv) > 2 and argv[2] == "tam":
+            varyant = [("A_asil", {}), ("B_png0", {"png": 0}), ("C_png0_mbyok", {"png": 0, "mb": False}),
+                       ("D_C_taa16", {"png": 0, "mb": False, "taa": 16}), ("E_C_rtyok", {"png": 0, "mb": False, "rt": False}),
+                       ("F_C_golge1", {"png": 0, "mb": False, "golge_isin": 1, "golge_adim": 6}),
+                       ("G_C_taa16_golge1", {"png": 0, "mb": False, "taa": 16, "golge_isin": 1, "golge_adim": 6})] + varyant
+        f0 = int(argv[1]) if len(argv) > 1 else 236
+        sc.frame_start, sc.frame_end = f0, f0 + 11
+        sonuc = {}
+        sc.frame_set(f0); sc.render.filepath = os.path.join(CIKTI, "olcum", "isinma.png"); bpy.ops.render.render(write_still=True)   # golgelendirici derleme olcume girmesin
+        for ad, deg in varyant:
+            a = dict(A); a.update(deg); ayar_uygula(a)
+            sc.render.filepath = os.path.join(CIKTI, "olcum", "%s_%d" % (ad, f0), "k_")
+            t0 = time.time(); bpy.ops.render.render(animation=True); sure = (time.time() - t0) / 12.0
+            sonuc[ad] = round(sure, 2); log("OLCUM %s: %.2f sn/kare %s" % (ad, sure, a))
+        json.dump(sonuc, open(os.path.join(CIKTI, "olcum.json"), "w"), indent=1)
+        log("OLCUM BITTI")
+    elif MOD == "kontrol":
         sc.render.resolution_percentage = 50
         for f, cam, S, i in cekimler:
             fr = (plan["satirlar"][i]["bas"] + plan["satirlar"][i]["son"]) // 2 if i >= 0 else plan["giris"] // 2
