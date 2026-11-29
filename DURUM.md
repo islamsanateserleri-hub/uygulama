@@ -6,6 +6,12 @@ Tek güncel kayıt dosyası. Her işlem, test sonucu ve hata buraya eklenir; kı
 ## >>> YENİ HESAP / YENİ OTURUM: ÖNCE `BlenderDeneme/YENI_HESAP_DEVIR.md` OKU (29 Kas 08:15) <<<
 Orada: çalışan her şey, hesap değişince yapılacaklar (masaüstü uygulaması, GitHub, ElevenLabs bağlayıcısı, günlük görevi yeni hesapta yeniden kurma + görev metni), açık işler.
 
+## 29 KASIM 14:38–15:30 (yerel): İLK OTOMATİK ÇALIŞMA — DURDU (klasör izni yok)
+- Cihaz çevrimiçi ama "My project" klasörü göreve BAĞLI DEĞİL (connectedFolders boş, device_bash yok). İzin istendi (bilgisayarda onay penceresi ~2 saat açık); ~50 dk beklendi, onaylanmadı → durdu. YouTube durumu kontrol EDİLEMEDİ.
+- ElevenLabs: ücretsiz, 854/10.000 kullanılmış (~9.100 kalan). Kredi HARCANMADI, video üretilmedi/yüklenmedi.
+- Hazır taslak: BlenderDeneme/hikayeler/bes_dakikalik_usta.txt (Baba+Adam, 15 satır; Unity hikaye_yaz ile DOĞRULANMADI). Sonraki çalışma bunu kullanabilir.
+- Kullanıcı yapacak: bilgisayardaki izin penceresinde "İzin ver" (sonraki çalışmalar için de geçerli olur) ya da Cowork'te görevin klasörünü "My project" olarak bağla.
+
 ## 29 KASIM 08:05 (yerel): GÜNLÜK OTOMATİK KANAL KURULDU
 - Zamanlanmış görev "Günlük komik video (YouTube)" (trig_017DWmyLAq1GaTYCqm8ksm8B): her gün 14:37 İstanbul, bu bilgisayara bağlı, onaysız (auto) çalışır, bitince telefona bildirim. Kılavuz: BlenderDeneme/OTOMATIK_KANAL.md. İlk çalışma: 29 Kas 14:37.
 - Instagram ERTELENDİ: Meta Graph API Gezgini Chrome'da çöküyor, Edge'de "Uygulama aktif değil" (muhtemelen yanlış uygulama "hikaye studyosu" seçili; doğru olan "hikaye çalışması" 1912571696856480). Unity'de InstagramYukle.cs hazır (DENENMEDİ). Kullanıcı "şimdilik kalsın" dedi.
