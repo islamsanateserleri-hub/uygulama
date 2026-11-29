@@ -305,20 +305,31 @@ namespace HikayeStudyo
                             string k = kv.Substring(0, e), v = UnityWebRequest.UnEscapeURL(kv.Substring(e + 1));
                             if (k == "code") kod = v; else if (k == "state") gelenDurum = v; else if (k == "error") hata = v;
                         }
-                    string html = "<html><meta charset='utf-8'><body style='font-family:sans-serif;font-size:22px;padding:40px'>" +
-                                  (kod != null ? "Hikâye Stüdyosu YouTube'a bağlandı. Bu sekmeyi kapatabilirsin." : "Bağlanamadı: " + WWW_Esc(hata ?? "kod yok")) + "</body></html>";
+                    // Once jetonu al, sonra tarayiciya GERCEK sonucu yaz (izin alindi ama anahtar yanlissa "baglandi" demesin)
+                    string sonucMetni;
+                    bool basarili = false;
+                    if (kod == null || gelenDurum != durum) sonucMetni = "Bağlanamadı: " + (hata ?? "izin kodu gelmedi");
+                    else
+                    {
+                        string form = "code=" + UnityWebRequest.EscapeURL(kod) + "&client_id=" + UnityWebRequest.EscapeURL(id) +
+                                      "&client_secret=" + UnityWebRequest.EscapeURL(EditorPrefs.GetString(KSecret, "")) +
+                                      "&redirect_uri=" + UnityWebRequest.EscapeURL(donus) + "&grant_type=authorization_code&code_verifier=" + dogrulayici;
+                        var j = await JetonIste(form);
+                        if (j == null || string.IsNullOrEmpty(j.refresh_token))
+                        {
+                            string neden = j != null ? j.error + " " + j.error_description : "bağlantı";
+                            if (j != null && j.error == "invalid_client") neden += " — istemci gizli anahtarı yanlış: Unity'de 'JSON dosyasından yükle' ile indirilen dosyayı seç.";
+                            sonucMetni = "Bağlanamadı: " + neden;
+                        }
+                        else { EditorPrefs.SetString(KRefresh, j.refresh_token); basarili = true; sonucMetni = "Hikâye Stüdyosu YouTube'a bağlandı. Bu sekmeyi kapatabilirsin."; }
+                    }
+                    string html = "<html><meta charset='utf-8'><body style='font-family:sans-serif;font-size:22px;padding:40px;color:" + (basarili ? "#14532d" : "#7f1d1d") + "'>" +
+                                  WWW_Esc(sonucMetni) + "</body></html>";
                     var cevap = Encoding.UTF8.GetBytes("HTTP/1.1 200 OK\r\nContent-Type: text/html; charset=utf-8\r\nConnection: close\r\nContent-Length: " +
                                                        Encoding.UTF8.GetByteCount(html) + "\r\n\r\n" + html);
                     await ns.WriteAsync(cevap, 0, cevap.Length);
+                    if (!basarili) { Log("HATA: " + sonucMetni); return; }
                 }
-                if (kod == null || gelenDurum != durum) { Log("HATA: izin alınamadı (" + (hata ?? "durum uyuşmadı") + ")"); return; }
-
-                string form = "code=" + UnityWebRequest.EscapeURL(kod) + "&client_id=" + UnityWebRequest.EscapeURL(id) +
-                              "&client_secret=" + UnityWebRequest.EscapeURL(EditorPrefs.GetString(KSecret, "")) +
-                              "&redirect_uri=" + UnityWebRequest.EscapeURL(donus) + "&grant_type=authorization_code&code_verifier=" + dogrulayici;
-                var j = await JetonIste(form);
-                if (j == null || string.IsNullOrEmpty(j.refresh_token)) { Log("HATA: jeton alınamadı (" + (j != null ? j.error + " " + j.error_description : "bağlantı") + ")"); return; }
-                EditorPrefs.SetString(KRefresh, j.refresh_token);
                 Log("bağlandı. Artık youtube_yukle çalışır.");
             }
             catch (System.Exception e) { Log("HATA: " + e.Message); }
@@ -328,6 +339,10 @@ namespace HikayeStudyo
         static string WWW_Esc(string s) { return (s ?? "").Replace("&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;"); }
 
         public static void BaglantiyiKes() { EditorPrefs.DeleteKey(KRefresh); Log("bağlantı silindi"); }
+
+        [System.Serializable] class IstemciIc { public string client_id; public string client_secret; }
+        [System.Serializable] class IstemciDosya { public IstemciIc installed; public IstemciIc web; }
+        static string Temiz(string s) { return (s ?? "").Trim().Trim('"', '\'', ',').Trim(); }
 
         // ---------- Ayar penceresi ----------
         public class Pencere : EditorWindow
@@ -344,12 +359,28 @@ namespace HikayeStudyo
                     "Anahtarlar yalnızca bu bilgisayarda saklanır, proje dosyalarına yazılmaz.", MessageType.Info);
                 id = EditorGUILayout.TextField("İstemci kimliği", id);
                 gizli = EditorGUILayout.PasswordField("İstemci gizli anahtarı", gizli);
-                if (GUILayout.Button("Kaydet")) { EditorPrefs.SetString(KId, (id ?? "").Trim()); EditorPrefs.SetString(KSecret, (gizli ?? "").Trim()); }
+                if (GUILayout.Button("Kaydet")) { EditorPrefs.SetString(KId, Temiz(id)); EditorPrefs.SetString(KSecret, Temiz(gizli)); }
+                if (GUILayout.Button("JSON dosyasından yükle (Google'dan indirilen client_secret_....json)"))
+                {
+                    string ind = Path.Combine(System.Environment.GetFolderPath(System.Environment.SpecialFolder.UserProfile), "Downloads");
+                    string f = EditorUtility.OpenFilePanel("client_secret JSON dosyası", Directory.Exists(ind) ? ind : "", "json");
+                    if (!string.IsNullOrEmpty(f))
+                    {
+                        try
+                        {
+                            var k = JsonUtility.FromJson<IstemciDosya>(File.ReadAllText(f));
+                            var ic = k != null ? (k.installed != null && !string.IsNullOrEmpty(k.installed.client_id) ? k.installed : k.web) : null;
+                            if (ic == null || string.IsNullOrEmpty(ic.client_id) || string.IsNullOrEmpty(ic.client_secret)) Log("HATA: dosyada client_id / client_secret yok");
+                            else { id = ic.client_id.Trim(); gizli = ic.client_secret.Trim(); EditorPrefs.SetString(KId, id); EditorPrefs.SetString(KSecret, gizli); Log("istemci bilgileri dosyadan yüklendi; şimdi 'YouTube'a bağlan'"); }
+                        }
+                        catch (System.Exception e) { Log("HATA: JSON okunamadı: " + e.Message); }
+                    }
+                }
                 EditorGUILayout.Space();
                 EditorGUILayout.LabelField("Durum", Bagli ? "Bağlı" : "Bağlı değil");
                 if (!string.IsNullOrEmpty(SonDurum)) EditorGUILayout.LabelField("Son", SonDurum, EditorStyles.wordWrappedLabel);
                 using (new EditorGUI.DisabledScope(string.IsNullOrEmpty(id)))
-                    if (GUILayout.Button("YouTube'a bağlan")) { EditorPrefs.SetString(KId, (id ?? "").Trim()); EditorPrefs.SetString(KSecret, (gizli ?? "").Trim()); Baglan(); }
+                    if (GUILayout.Button("YouTube'a bağlan")) { EditorPrefs.SetString(KId, Temiz(id)); EditorPrefs.SetString(KSecret, Temiz(gizli)); Baglan(); }
                 using (new EditorGUI.DisabledScope(!Bagli || Mesgul))
                     if (GUILayout.Button("Son videoyu yükle (liste dışı)")) Debug.Log("[YouTube] " + KomuttanYukle("son liste_disi"));
                 if (Bagli && GUILayout.Button("Bağlantıyı kes")) BaglantiyiKes();
