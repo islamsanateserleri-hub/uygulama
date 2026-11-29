@@ -38,6 +38,12 @@ namespace HikayeStudyo
         {
             get { return Path.Combine(System.Environment.GetFolderPath(System.Environment.SpecialFolder.MyVideos), "Hikaye"); }
         }
+        // Blender hattinin yayin klasoru: <proje>/Yayin/<bolum>/ (video.mp4 + aciklama.txt)
+        public static string ProjeYayin
+        {
+            get { return Path.GetFullPath(Path.Combine(Application.dataPath, "..", "Yayin")); }
+        }
+        static string[] Kokler { get { return new[] { ProjeYayin, VideoKoku }; } }
 
         static void Log(string s)
         {
@@ -55,12 +61,13 @@ namespace HikayeStudyo
             string giz = GizlilikCoz(p.Length > 1 ? p[1] : "liste_disi");
             if (giz == null) return "HATA: gizlilik liste_disi, gizli ya da herkese olmalı";
             string klasor;
-            if (hedef == "son") { klasor = SonYuklenmemis(); if (klasor == null) return "HATA: yüklenmemiş video klasörü yok: " + VideoKoku; }
+            if (hedef == "son") { klasor = SonYuklenmemis(); if (klasor == null) return "HATA: yüklenmemiş video klasörü yok: " + ProjeYayin + " / " + VideoKoku; }
             else
             {
                 if (hedef.Contains("..") || hedef.Contains("/") || hedef.Contains("\\") || hedef.Contains(":")) return "HATA: geçersiz klasör adı";
-                klasor = Path.Combine(VideoKoku, hedef);
-                if (!Directory.Exists(klasor)) return "HATA: klasör yok: " + klasor;
+                klasor = null;
+                foreach (var k in Kokler) if (Directory.Exists(Path.Combine(k, hedef))) { klasor = Path.Combine(k, hedef); break; }
+                if (klasor == null) return "HATA: klasör yok: " + hedef + " (Yayin/ ya da Videolar/Hikaye/ altında)";
                 if (YuklendiMi(klasor)) return "HATA: bu klasör zaten yüklendi";
             }
             string video = VideoBul(klasor);
@@ -77,7 +84,7 @@ namespace HikayeStudyo
             sb.Append("  \"istemci_girildi\": ").Append(HsJson.B(EditorPrefs.GetString(KId, "").Length > 0)).Append(",\n");
             sb.Append("  \"mesgul\": ").Append(HsJson.B(Mesgul)).Append(",\n");
             sb.Append("  \"son_durum\": ").Append(HsJson.Q(SonDurum)).Append(",\n");
-            sb.Append("  \"video_koku\": ").Append(HsJson.Q(VideoKoku)).Append(",\n");
+            sb.Append("  \"video_koku\": ").Append(HsJson.Q(ProjeYayin + " | " + VideoKoku)).Append(",\n");
             sb.Append("  \"siradaki\": ").Append(HsJson.Q(SonYuklenmemis() ?? "")).Append(",\n");
             var g = new List<string>();
             string gp = Path.Combine(UzaktanKomut.Dir, GecmisDosya);
@@ -121,8 +128,9 @@ namespace HikayeStudyo
         // En yeni, icinde mp4 olan ve daha once yuklenmemis klasor
         public static string SonYuklenmemis()
         {
-            if (!Directory.Exists(VideoKoku)) return null;
-            var ds = Directory.GetDirectories(VideoKoku);
+            var l = new List<string>();
+            foreach (var k in Kokler) if (Directory.Exists(k)) l.AddRange(Directory.GetDirectories(k));
+            var ds = l.ToArray();
             System.Array.Sort(ds, (a, b) => Directory.GetLastWriteTimeUtc(b).CompareTo(Directory.GetLastWriteTimeUtc(a)));
             foreach (var d in ds) if (VideoBul(d) != null && !YuklendiMi(d)) return d;
             return null;
