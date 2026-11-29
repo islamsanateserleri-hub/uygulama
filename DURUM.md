@@ -6,6 +6,14 @@ Tek güncel kayıt dosyası. Her işlem, test sonucu ve hata buraya eklenir; kı
 ## >>> YENİ HESAP / YENİ OTURUM: ÖNCE `BlenderDeneme/YENI_HESAP_DEVIR.md` OKU (29 Kas 08:15) <<<
 Orada: çalışan her şey, hesap değişince yapılacaklar (masaüstü uygulaması, GitHub, ElevenLabs bağlayıcısı, günlük görevi yeni hesapta yeniden kurma + görev metni), açık işler.
 
+## 29 KASIM 15:37–16:19 (yerel): İLK OTOMATİK BÖLÜM YÜKLENDİ — "Beş Dakikalık Usta"
+- Kullanıcı klasör iznini verdi ("izin verildi") → aynı oturumda devam. youtube_durum: bağlı. hikaye_yaz: tamam (1 uyarı: iç ses stil metni uzun, otomatik kısaltıldı).
+- Ses: ElevenLabs eleven_v4, 15 satır, ~960 kredi (kalan ~8.200). Adam = Kadri Taşkın sesi + Male_Adult_08 modeli İLK KEZ kullanıldı: kontrolde 0 hata, ayaklar yerde, dudak var.
+- Plan 1632 kare = 68,0 sn (üst sınırda). Kontrol 0 hata/0 uyarı. Çizim 1499 sn (0,92 sn/kare). 2 parça mjpeg (211+200 MB), concat 1632 kare doğrulandı. birlestir: -16,0 LUFS, crf 22 → 47,5 MB.
+- YOUTUBE (herkese açık): https://youtu.be/DmnpmebNr6M — başlık "Babam 10 dakikalık video izledi, artık elektrikçi! ⚡ #shorts". Yükleme 7 sn.
+- Kendi bakışım (her satır ortası 1 kare): konuşan hep doğru kişi, altyazı okunuyor, kesmeler çalışıyor. KUSURLAR: 5. satırda Adam elini yüzüne götürüyor (dusunceli klibi), yüzün bir kısmı kapanıyor; omuz üstü planlarda kenarda dinleyenin ince şeridi; tek oda, nesne yok (zil/kablo görünmüyor); yüzler Rocketbox seviyesinde.
+- Not: SendUserFile→commit edilen mp4 cihazda 5.875 bayt büyük çıktı (kapsayıcı yeniden yazılıyor olabilir); stage edip çözdüm: 1632 kare, tam.
+
 ## 29 KASIM 14:38–15:30 (yerel): İLK OTOMATİK ÇALIŞMA — DURDU (klasör izni yok)
 - Cihaz çevrimiçi ama "My project" klasörü göreve BAĞLI DEĞİL (connectedFolders boş, device_bash yok). İzin istendi (bilgisayarda onay penceresi ~2 saat açık); ~50 dk beklendi, onaylanmadı → durdu. YouTube durumu kontrol EDİLEMEDİ.
 - ElevenLabs: ücretsiz, 854/10.000 kullanılmış (~9.100 kalan). Kredi HARCANMADI, video üretilmedi/yüklenmedi.
