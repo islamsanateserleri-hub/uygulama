@@ -494,7 +494,9 @@ namespace HikayeStudyo
                         float sure = GeminiSes.ClipSeconds(ad, lib, it);
                         string raw = string.IsNullOrEmpty(it.Speech) ? it.Text : it.Speech;
                         sat.Add("{\"satir\": " + it.Line + ", \"karakter\": " + HsJson.Q(it.Character) + ", \"ses\": " + HsJson.Q(lib.VoiceFor(it)) +
-                                ", \"var\": " + HsJson.B(has) + ", \"sure_sn\": " + HsJson.F(sure) + ", \"okunacak_metin\": " + HsJson.Q(TurkceMetin.ForSpeech(raw)) + "}");
+                                ", \"var\": " + HsJson.B(has) + ", \"sure_sn\": " + HsJson.F(sure) + ", \"okunacak_metin\": " + HsJson.Q(TurkceMetin.ForSpeech(raw)) +
+                                ", \"dosya\": " + HsJson.Q(GeminiSes.ClipPath(ad, lib, it)) + ", \"duygu\": " + HsJson.Q(it.Emotion) + ", \"ic\": " + HsJson.B(it.Inner) +
+                                ", \"metin\": " + HsJson.Q(it.Text) + "}");
                     }
                     sb.Append(",\n  \"hikaye\": {\"ad\": ").Append(HsJson.Q(ad)).Append(", \"konusma\": ").Append(toplam).Append(", \"sesi_var\": ").Append(sesVar)
                       .Append(", \"satirlar\": ").Append(HsJson.Dizi(sat)).Append("}");

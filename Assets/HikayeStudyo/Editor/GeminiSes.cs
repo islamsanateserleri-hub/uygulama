@@ -153,6 +153,20 @@ namespace HikayeStudyo
         public static void SureOnbellegiTemizle() { sureOnbellek.Clear(); }
 
         // Satirin sesi varsa suresi (sn), yoksa -1
+        // Satirin ses dosyasinin proje yolu (yoksa "")
+        public static string ClipPath(string story, StoryLibrary lib, StoryItem it)
+        {
+            if (lib == null || it == null || string.IsNullOrEmpty(story)) return "";
+            string d = Dir(story) + "/";
+            string k = lib.ClipKey(it), n = it.VoiceIndex.ToString("00");
+            foreach (var ext in Exts)
+            {
+                if (File.Exists(d + k + ext)) return d + k + ext;
+                if (File.Exists(d + n + ext)) return d + n + ext;
+            }
+            return "";
+        }
+
         public static float ClipSeconds(string story, StoryLibrary lib, StoryItem it)
         {
             if (lib == null || it == null || string.IsNullOrEmpty(story)) return -1f;

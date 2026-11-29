@@ -15,8 +15,8 @@ def main():
     with open(ass, "w", encoding="utf-8") as f:
         f.write("[Script Info]\nScriptType: v4.00+\nPlayResX: 1080\nPlayResY: 1920\nWrapStyle: 0\n\n")
         f.write("[V4+ Styles]\nFormat: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding\n")
-        f.write("Style: Konusma,DejaVu Sans,64,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,1,0,0,0,100,100,0,0,1,5,2,2,90,90,430,1\n")
-        f.write("Style: Ic,DejaVu Sans,60,&H00E8F4FF,&H00FFFFFF,&H00000000,&H64000000,1,1,0,0,100,100,0,0,1,5,2,2,90,90,430,1\n\n")
+        f.write("Style: Konusma,DejaVu Sans,64,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,1,0,0,0,100,100,0,0,1,5,2,2,90,90,320,1\n")
+        f.write("Style: Ic,DejaVu Sans,60,&H00E8F4FF,&H00FFFFFF,&H00000000,&H64000000,1,1,0,0,100,100,0,0,1,5,2,2,90,90,320,1\n\n")
         f.write("[Events]\nFormat: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text\n")
         for s in plan["satirlar"]:
             b = (s["bas"] - 1) / fps; e = (s["son"] + 6) / fps

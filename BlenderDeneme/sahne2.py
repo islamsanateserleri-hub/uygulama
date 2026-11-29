@@ -16,10 +16,6 @@ argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else ["kontrol"]
 MOD = argv[0] if argv else "kontrol"
 RB = os.path.join(PROJE, "Assets", "HikayeStudyo", "Karakterler", "Rocketbox")
 ANIM = os.path.join(PROJE, "Assets", "HikayeStudyo", "Kutuphane", "RbAnim")
-OYUNCU = {   # kim -> (fbx, konum x, bakis acisi derece)
-    "Arda": (os.path.join(RB, "Male_Child_01", "Male_Child_01_facial.fbx"), -0.62, 90.0),
-    "Anne": (os.path.join(RB, "Female_Adult_05", "Female_Adult_05_facial.fbx"), 0.62, -90.0),
-}
 BASLA = time.time()
 random.seed(7)
 
@@ -108,7 +104,7 @@ try:
 
     # ---------- karakterler ----------
     def karakter_yukle(kim):
-        fbx, x, aci = OYUNCU[kim]
+        o = plan["oyuncular"][kim]; fbx, x, aci = os.path.join(PROJE, *o["fbx"].split("/")), o["x"], o["aci"]
         once = set(sc.objects)
         bpy.ops.import_scene.fbx(filepath=fbx, automatic_bone_orientation=False)
         yeni = [o for o in sc.objects if o not in once]
@@ -154,7 +150,9 @@ try:
         log("%s: iskelet %s, mesh %d, yuz sekilleri %s" % (kim, arm.name, len(meshes), yuz.name if yuz else "YOK"))
         return {"kim": kim, "arm": arm, "meshes": meshes, "yuz": yuz, "kok": kok, "cins": "f" if "Female" in fbx else "m"}
 
-    K = {kim: karakter_yukle(kim) for kim in OYUNCU}
+    K = {kim: karakter_yukle(kim) for kim in plan["oyuncular"]}
+    KIMLER = list(K)
+    def karsi(kim): return K[[k for k in KIMLER if k != kim][0]]
 
     # ---------- hareket: her karakterin gorunmez "vekil" iskeleti klipleri NLA ile oynatir ----------
     EYLEM = {}
@@ -327,7 +325,7 @@ try:
     bg.inputs[1].default_value = 0.35   # gece odasi: ortam karanlik, ana isik lamba gibi
 
     guncelle(plan["giris"])
-    HA, HN = kemik(K["Arda"]["arm"], "head"), kemik(K["Anne"]["arm"], "head")
+    HA, HN = kemik(K[KIMLER[0]]["arm"], "head"), kemik(K[KIMLER[1]]["arm"], "head")
     orta = (HA + HN) / 2
     def isik(ad, konum, guc, renk, boyut):
         Lt = bpy.data.lights.new(ad, "AREA"); Lt.energy = guc; Lt.color = renk; Lt.size = boyut
@@ -371,23 +369,44 @@ try:
         sigdi = all(0.12 < v.x < 0.88 and 0.35 < v.y < 0.92 and v.z > 0 for v in (va, vn))
         if sigdi: break
         bpy.data.objects.remove(gcam, do_unlink=True)
-    denetim("genis plan iki karakter kadrajda", sigdi, "Arda x=%.2f y=%.2f, Anne x=%.2f y=%.2f, uzaklik %.2f m" % (va.x, va.y, vn.x, vn.y, uz))
+    denetim("genis plan iki karakter kadrajda", sigdi, "%s x=%.2f y=%.2f, %s x=%.2f y=%.2f, uzaklik %.2f m" % (KIMLER[0], va.x, va.y, KIMLER[1], vn.x, vn.y, uz))
     cekimler.append((1, gcam, None, -1))
 
-    def cekim_kur(i, s, yan_ek=0.0):
-        S = K[s["kim"]]; Lk = K["Anne" if s["kim"] == "Arda" else "Arda"]
+    OMUZ = [(0.62, 0.27, 0.03), (0.78, 0.34, 0.09), (0.95, 0.40, 0.13), (0.62, 0.46, 0.04), (0.5, 0.58, 0.0)]
+    def cekim_kur(i, s, deneme=0):
+        S = K[s["kim"]]; Lk = karsi(s["kim"])
         mid = (s["bas"] + s["son"]) // 2
         FS, FL = yuz_noktasi(S, mid), yuz_noktasi(Lk, mid)
         d = FS - FL; d.z = 0; d = d.normalized()
-        yan = YAN * (1.0 + yan_ek)
+        yan = YAN * (1.0 + 0.25 * deneme); fst = 2.2
         if s["plan"] == "omuz":
-            konum = FL - d * 0.62 + yan * 0.27 + Vector((0, 0, 0.03)); lens = 40; kay = yan * 0.03
+            g, y, u = OMUZ[min(deneme, len(OMUZ) - 1)]
+            konum = FL - d * g + YAN * y + Vector((0, 0, u)); lens = 40; kay = YAN * 0.03; fst = 2.8
         elif s["plan"] == "ic":
             konum = FS - d * 0.95 + yan * 0.6 + Vector((0, 0, -0.02)); lens = 55; kay = (FS - konum) * 0.18
         else:
             konum = FS - d * 0.85 + yan * 0.62 + Vector((0, 0, -0.03)); lens = 52; kay = yan * 0.02
         hedef = FS + Vector((0, 0, -0.06))
-        return kamera("Kamera%d" % i, konum, hedef, lens, s["bas"] - 4, s["son"] + 8, FS, kay), S, Lk, mid, FS
+        cam = kamera("Kamera%d" % i, konum, hedef, lens, s["bas"] - 4, s["son"] + 8, FS, kay)
+        cam.data.dof.aperture_fstop = fst
+        return cam, S, Lk, mid, FS
+
+    def onplan(cam, Lk):
+        """Dinleyenin kadrajdaki hali: yok / iyi (kenarda okunur omuz-bas) / serit (kenarda ince parca) / leke (ortada ya da cok buyuk)."""
+        arm = Lk["arm"]; p = []
+        for son in ("head", "neck", "l clavicle", "r clavicle", "l upperarm", "r upperarm", "spine2", "l forearm", "r forearm"):
+            v = kemik(arm, son)
+            if v is not None: p.append(v)
+        h = kemik(arm, "head")
+        if h is not None: p += [h + Vector((0, 0, 0.12)), h + Vector((0, 0, 0.2))]
+        vs = [world_to_camera_view(sc, cam, q) for q in p]
+        ic = [v for v in vs if -0.02 < v.x < 1.02 and -0.02 < v.y < 1.02 and v.z > 0]
+        if not ic: return "yok"
+        if len(ic) <= 2: return "serit"
+        x0, x1 = min(v.x for v in ic), max(v.x for v in ic)
+        merkez = any(0.33 < v.x < 0.67 and v.y > 0.2 for v in ic)
+        if merkez or (x1 - x0) > 0.45: return "leke"
+        return "iyi"
 
     # ---------- kalite denetimi ----------
     dep = bpy.context.evaluated_depsgraph_get()
@@ -403,17 +422,24 @@ try:
 
     for i, s in enumerate(plan["satirlar"]):
         for deneme in range(5):
-            cam, S, Lk, mid, FS = cekim_kur(i, s, yan_ek=0.25 * deneme)
+            cam, S, Lk, mid, FS = cekim_kur(i, s, deneme)
             guncelle(mid)
             v = kadraj(cam, FS)
             icinde = 0.08 < v.x < 0.92 and 0.30 < v.y < 0.94 and v.z > 0
             e = engel(cam, FS, S)
             yon_ok = bakis(S).dot((cam.location - FS).normalized()) > 0.15
-            if icinde and e is None and yon_ok: break
-            log("satir %d deneme %d: kadraj %.2f,%.2f engel %s yuz kameraya %s -> kamera yeniden" % (i + 1, deneme, v.x, v.y, e, yon_ok))
-            bpy.data.objects.remove(cam, do_unlink=True)
+            # on plan: satir boyunca birkac karede dinleyen leke/serit olmasin
+            ops = []
+            for ff in (s["bas"], mid, s["son"]):
+                guncelle(ff); ops.append(onplan(cam, Lk))
+            op_ok = all(o in ("yok", "iyi") for o in ops)
+            guncelle(mid)
+            if icinde and e is None and yon_ok and op_ok: break
+            log("satir %d deneme %d: kadraj %.2f,%.2f engel %s yuz kameraya %s on plan %s -> kamera yeniden" % (i + 1, deneme, v.x, v.y, e, yon_ok, ops))
+            if deneme < 4: bpy.data.objects.remove(cam, do_unlink=True)
         denetim("satir %d kadraj (%s)" % (i + 1, s["kim"]), icinde, "yuz ekranda x=%.2f y=%.2f" % (v.x, v.y))
         denetim("satir %d yuz gorunur" % (i + 1), e is None, "onunde engel: %s" % e if e else "engel yok")
+        denetim("satir %d on plan temiz" % (i + 1), op_ok, "dinleyen: %s" % ops)
         denetim("satir %d yuz kameraya donuk" % (i + 1), yon_ok, "bakis-kamera acisi uygun" if yon_ok else "karakter kameraya sirtini donuyor")
         cekimler.append((s["bas"] - 4, cam, S, i))
 
@@ -431,7 +457,7 @@ try:
                 sapma = max(sapma, math.degrees(qv.rotation_difference(qk).angle))
         denetim("%s T-poz yok" % kim, tpoz <= 2, "%d/12 karede kol omuz hizasinda" % tpoz)
         denetim("%s hareket aktarimi" % kim, sapma < 8.0, "vekil-karakter bas yonu farki en cok %.1f derece" % sapma)
-        diger = K["Anne" if kim == "Arda" else "Arda"]
+        diger = karsi(kim)
         guncelle(plan["giris"]); d = (kemik(diger["arm"], "head") - kemik(k["arm"], "head")); d.z = 0
         denetim("%s karsisindakine bakiyor" % kim, bakis(k).dot(d.normalized()) > 0.7, "bakis %.2f" % bakis(k).dot(d.normalized()))
         denetim("%s dudak sekilleri" % kim, k["yuz"] is not None, "yuz meshi %s" % (k["yuz"].name if k["yuz"] else "YOK"))
