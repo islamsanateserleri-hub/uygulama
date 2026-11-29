@@ -12,6 +12,10 @@ Komut çalıştırma: `HikayeKomut/komut.txt` yaz (ör. `menu: Hikaye/Harici Cal
 - Cihaz yanıt vermiyorsa (device araçları hata) bildir.
 
 ## 1. Hikâye
+- ÖNCE `BlenderDeneme/ARASTIRMA_IZLEYICI.md` oku. Kısa trend araması yap (WebSearch: "YouTube Shorts trends <ay yıl>", "viral animated shorts this week", "Türkiye YouTube trend"); 1–3 satırlık bulguyu tarihle `BlenderDeneme/TREND_NOTLARI.md`'ye ekle.
+- **TÜR DÖNÜŞÜMÜ** (`otomatik_gecmis.txt`'deki son türe bak, sıradakini seç): komedi → korku/gerilim (aile dostu, kan yok, mutlaka başı-ortası-sonu olan hikâye) → merak/gizem (cevap sonda) → eski efsane/masal (Dede Korkut, Nasreddin Hoca, Keloğlan, Karakoncolos; telifsiz eski metinler) → komedi ...
+- Kanca: ilk satır ilk 2 sn'de merak uyandırmalı (soru, çelişki, tuhaf olay). Son satır mümkünse başa bağlansın (döngü).
+- Mekân (`mekan:`) son 3 bölümden farklı olsun (oda_gece, oda_gunduz, sofra, yol_gece ...). NOT: sahne2.py şu an mekâna göre değişmiyor (DURUM.md YAPILACAKLAR 1) — yapılana kadar en azından hikâye ve tür farklı olmalı.
 - Önceki bölümleri oku: `BlenderDeneme/hikayeler/*.txt` ve `HikayeKomut/otomatik_gecmis.txt` (varsa). Konu, şaka türü ve punchline TEKRAR ETMESİN (YouTube "tekrarlayan içerik" kuralı).
 - Karakterler (Unity kütüphanesi): **Anne, Baba, Adam** (Adam = komşu/arkadaş/usta vb.). Arda (çocuk) KULLANMA: çocuk sesi yok. Her bölüm 2 karakter (sahne yalnız 2 kişiyi destekler).
 - 14–16 konuşma satırı, toplam 55–65 sn; satır 6–14 kelime. Duygular: normal, mutlu, sevgi, uzgun, aglamakli, korkmus, sasirmis, kizgin, yorgun, hasta, dusunceli, fisilti. En fazla 1 `ic` (iç ses) satırı.
@@ -41,11 +45,16 @@ Komut çalıştırma: `HikayeKomut/komut.txt` yaz (ör. `menu: Hikaye/Harici Cal
 - `python3 BlenderDeneme/birlestir.py <plan> <ham.mkv> <wav klasörü> <ad>.mp4` → -16 LUFS civarı olmalı; sonra `-crf 22 -preset slow` ile hafif sürüm.
 - Birkaç kareyi yan yana çıkarıp BAK (altyazı, kesmeler).
 
+## 5b. İzleyici gözüyle eleştiri (yüklemeden ÖNCE, kalite.json "0 hata" YETMEZ)
+- Her satırın ortasından 1 kare çıkar, tek tabloda bak. Kendine sor ve cevapları DURUM.md girişine yaz:
+  1) İlk 2 sn merak uyandırıyor mu? 2) Mekân/tür son 3 videodan farklı mı? 3) Söylenen olay ekranda görünüyor mu (ör. "ışık söndü" → ışık sönüyor mu)? 4) Karakterler konuşmak dışında bir şey yapıyor mu? 5) Yüz kapanıyor, kenarda şerit, garip poz var mı? 6) Ben izleyici olsam kaydırır mıydım?
+- 1, 2 ya da 6 kötüyse ve düzeltilemiyorsa YÜKLEME; bildirimde nedenini ve neyin geliştirilmesi gerektiğini yaz. 3–5 kusurlarını bildirimde dürüstçe yaz.
+
 ## 6. Yükleme
 - `Yayin/<ad>_<YYYYMMDD>/video.mp4` (fileUuid ile) + `aciklama.txt`: 1. satır başlık (≤ 90 karakter, merak uyandıran, emoji 1 tane, sonunda #shorts), boş satır, 1–2 cümle açıklama + "Sen olsan ne yapardın? Yorumlara yaz 👇", boş satır, 4–6 hashtag (#komedi #aile ... #shorts), sonra `--- Notlar (yüklenmez) ---` satırı.
 - `youtube_yukle: <ad>_<YYYYMMDD> herkese` → `sonuc.txt`'de `youtube: BİTTİ: https://youtu.be/...` bekle.
 
 ## 7. Kayıt ve bildirim
 - Hikâye + plan + ses notu → `BlenderDeneme/hikayeler/`, DURUM.md'ye kısa giriş (link, süre, görülen kusurlar), commit + push (`claude/hikaye-studyosu`).
-- `HikayeKomut/otomatik_gecmis.txt`'e (cihazda, `Append` benzeri: dosyayı oku-ekle-yaz) `<ad> | <başlık> | <şaka türü> | <tarih>` satırı ekle.
+- `HikayeKomut/otomatik_gecmis.txt`'e (cihazda: önce stage edip oku, satır ekle, yaz) `<ad> | <başlık> | <TÜR: komedi/korku/gizem/efsane> - <şaka/konu türü> | <mekan> | <tarih> | <link>` satırı ekle.
 - PushNotification (<routine_summary>): başarıda başlık + YouTube linki + 1 cümle kusur; hatada nerede durduğu ve kullanıcının yapması gereken.

@@ -1,4 +1,6 @@
-# YENİ HESAP / YENİ OTURUM DEVİR NOTU (29 Kas 2026, 08:15)
+# YENİ HESAP / YENİ OTURUM DEVİR NOTU (29 Kas 2026, 08:15; 16:45 güncellendi)
+
+>>> 29 Kas 16:45: Kullanıcı videoları sıkıcı buldu (tek oda, sadece konuşma). ÖNCE `DURUM.md` en üstteki "YAPILACAKLAR" listesini ve `BlenderDeneme/ARASTIRMA_IZLEYICI.md`'yi oku; geliştirme oradan sırayla devam eder. Yayında 2. video: "Beş Dakikalık Usta" https://youtu.be/DmnpmebNr6M <<<
 
 Kullanıcı Yunus. Sade Türkçe yaz, az soru sor, denenmemiş şeye "tamam" deme, her işi DURUM.md + GitHub'a (`claude/hikaye-studyosu`) kaydet, videoları sohbete gönder, "durmak yok".
 
@@ -19,7 +21,7 @@ Kullanıcı Yunus. Sade Türkçe yaz, az soru sor, denenmemiş şeye "tamam" dem
 ## Günlük görev metni (yeni hesapta aynen kullan; zaman: `CRON_TZ=Europe/Istanbul 37 14 * * *`, bu bilgisayara bağlı, push bildirimi açık)
 ```
 Bu görev zaten bir takvimde çalışıyor; yeni zamanlanmış görev ÖNERME ya da OLUŞTURMA. Kullanıcı Yunus: sade Türkçe, az soru, denenmemiş şeye "tamam" deme.
-Görev: Hikâye Stüdyosu otomatik kanalı için bugünün 1 dakikalık komik videosunu üret ve YouTube'a HERKESE AÇIK yükle.
+Görev: Hikâye Stüdyosu otomatik kanalı için bugünün kısa (35–60 sn) hikâye videosunu üret ve YouTube'a HERKESE AÇIK yükle. Tür sırayla değişir (komedi → korku → gizem → eski efsane); kılavuzdaki trend araması ve 5b "izleyici gözüyle eleştiri" adımı ZORUNLU.
 1. Depoda claude/hikaye-studyosu dalına geç (git fetch + checkout + pull). Önce BlenderDeneme/OTOMATIK_KANAL.md dosyasını baştan sona oku ve adımlarını aynen uygula; DURUM.md'nin en üstteki 3 bölümünü de oku.
 2. Cihaz: C:\Users\Teknodc\My project, Unity köprüsü HikayeKomut/. Unreal'ı BAŞLATMA. Instagram'a yükleme YAPMA (ertelendi).
 3. Kılavuzdaki sıra: ön denetim → yeni ve farklı komik hikâye (Anne/Baba/Adam, 2 karakter, 14–16 satır, hikaye_yaz ile doğrula) → ElevenLabs eleven_v4 sesleri (generations_count 1, tekrar deneme yok) → cihazda curl ile indir → plan_yap.py → Blender kontrol (kalite.json 0 hata, karelere bak) → video → iki parça mjpeg → birlestir.py → bak → Yayin/<ad>_<tarih>/ (video.mp4 + aciklama.txt) → youtube_yukle: <klasör> herkese → link.

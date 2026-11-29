@@ -6,6 +6,23 @@ Tek güncel kayıt dosyası. Her işlem, test sonucu ve hata buraya eklenir; kı
 ## >>> YENİ HESAP / YENİ OTURUM: ÖNCE `BlenderDeneme/YENI_HESAP_DEVIR.md` OKU (29 Kas 08:15) <<<
 Orada: çalışan her şey, hesap değişince yapılacaklar (masaüstü uygulaması, GitHub, ElevenLabs bağlayıcısı, günlük görevi yeni hesapta yeniden kurma + görev metni), açık işler.
 
+## 29 KASIM 16:40 (yerel): KULLANICI ELEŞTİRİSİ + İZLEYİCİ ARAŞTIRMASI + YAPILACAKLAR (SONRAKİ HESAP BURADAN DEVAM ETSİN)
+Kullanıcı ("Beş Dakikalık Usta"dan sonra): hep aynı oda, hep iki kişi ayakta konuşuyor, hareket kısıtlı → sıkıcı. Ne diyorsa onu YAPSIN (ışığı tamir ediyorsa görünsün), yürüsün/koşsun, bir şey anlatınca o olay canlansın. Sadece komik değil: korku, merak, eski dönem efsaneleri. İnsanların sevdiğini ARAŞTIR, global/viral ve YouTube'da en çok izlenenleri SÜREKLİ takip et. Kusurları yüklemeden ÖNCE fark et. Günlük yükleme DEVAM etsin (kullanıcı seçti).
+Araştırma: **BlenderDeneme/ARASTIRMA_IZLEYICI.md** (kaynaklı). Özet: (1) YouTube Temmuz 2026 kuralı: tekrarlayan/şablon içerik ve hikâyesiz rahatsız edici içerik para kazanamaz → bizim tek-oda-konuşma yapımız risk. (2) Anlatılan kurgu (korku, folklor, gizem) ve dizi/mikrodrama tutuyor. (3) İlk 2 sn kanca, 2–4 sn'de bir değişim, 35–50 sn, döngü sonu. (4) Türkiye: çocuk/aile içerikleri zirvede; korku/efsane Shorts öneriliyor.
+Mevcut durum tespiti (ölçüldü): RbAnim'de 326 klip var (kapı çalma/zorlama/dinleme, çömelip çalışma, masada çalışma, telefon, oturma, içme, fotoğraf, alkış, dans, el sallama, etrafa bakma) ama **YÜRÜME/KOŞMA YOK**. Mekân = tek HDRI (lythwood_room, sahne2.py `hdri()` TERCIH listesi) + düz zemin. Kütüphanede KayKit (Şehir, Zindan, Macera, Uzay, İskelet), Hayvan, Gök klasörleri var (Blender'da DENENMEDİ).
+
+### YAPILACAKLAR (sırayla; her adımı DENE, karelere bak, sonra "oldu" de)
+1. **Mekân çeşitliliği** (en kolay): hikâyedeki `mekan:` → sahne2.py'de HDRI + zemin seçimi (ev_gece, ev_gunduz, mutfak, sokak_gece, orman_gece, koy, eski_ev, yayla). Polyhaven kategori/etiketle seç; plan_yap `mekan`ı plana yazsın. Işık mekâna göre (korkuda soğuk/karanlık).
+2. **Satıra göre eylem**: hikâye satırına eylem (ör. `// eylem 10: calis_comel`) → plan_yap klibi seçsin: kapi_cal=knock_door, kapi_zorla=try_door_*, dinle_kapi=listen_door, tamir/calis=crouch_gestic|work_mid, masa=work_table, telefon=cell_phone_talk, otur=sit_chair_*, ic=drink_drinking, foto=take_picture, el_salla=wave, bakin=idle_look_around, dans=dancing_*. Unity doğrulayıcısı yeni etiketi reddedebilir → önce Docs/HikayeSozdizimi.md'deki hareket/poz komutlarına bak, yoksa yorum satırı/yan dosya kullan.
+3. **Olay görünsün**: basit nesneler (zil, lamba, fener, kutu, kapı) + olay efektleri (ışık sönmesi = ışık gücü anahtarı, kıvılcım, kapı açılması). Nesneyi el kemiğine bağla (prop). Hikâyede geçen nesne ekranda yoksa yükleme.
+4. **Yürüme/koşma**: Quaternius Universal Animation Library 1+2 (CC0, ARASTIRMA'da link) indir → vekil iskelete aktar (sahne2 zaten kemik kısıtlarıyla aktarıyor; iskelet adları farklı → eşleme tablosu gerek). Karakter girer/çıkar, kapıya yürür, kaçar. EN RİSKLİ, DENENMEDİ.
+5. **Anlatılan olay canlansın**: "anlatıcı + geçmiş sahnesi" — `anlat:` bloğu farklı mekân/karakterle ayrı sahne, renk/ışık farkı (eski dönem: sıcak/sepya), sonra bugüne dönüş.
+6. **Tür dönüşümü** (hemen uygulandı, OTOMATIK_KANAL.md): komedi → korku/gerilim → merak/gizem → eski efsane (Dede Korkut, Nasreddin Hoca, Keloğlan, Karakoncolos) sırayla.
+7. **Kısa ve hızlı kurgu**: 35–50 sn (8–12 satır), 2–4 sn'de bir kesme (uzun satırda tepki çekimi/ara plan), ilk 2 sn güçlü kanca karesi, döngülü son.
+8. **Yükleme öncesi izleyici gözüyle eleştiri** (hemen uygulandı, kılavuz 5b): mekân son 3 videodan farklı mı, her satırda görünür eylem var mı, söylenen olay ekranda mı, ilk 2 sn merak uyandırıyor mu? Hayırsa YÜKLEME, bildir.
+9. **Trend takibi**: her çalışmada kısa web araması + `BlenderDeneme/TREND_NOTLARI.md`; haftada bir kapsamlı. Kendi videolarımızın istatistiği için youtube.readonly yetkisi eklenmeli (YouTubeYukle.cs kapsamı) — YOK.
+10. Daha fazla karakter (3+), çocuk sesi, yüz kalitesi — sonra.
+
 ## 29 KASIM 15:37–16:19 (yerel): İLK OTOMATİK BÖLÜM YÜKLENDİ — "Beş Dakikalık Usta"
 - Kullanıcı klasör iznini verdi ("izin verildi") → aynı oturumda devam. youtube_durum: bağlı. hikaye_yaz: tamam (1 uyarı: iç ses stil metni uzun, otomatik kısaltıldı).
 - Ses: ElevenLabs eleven_v4, 15 satır, ~960 kredi (kalan ~8.200). Adam = Kadri Taşkın sesi + Male_Adult_08 modeli İLK KEZ kullanıldı: kontrolde 0 hata, ayaklar yerde, dudak var.
