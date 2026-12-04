@@ -1,0 +1,21 @@
+// Komedi: Beş Dakikalık Usta (Baba + Adam/komşu, gündüz)
+baslik: Beş Dakikalık Usta
+etiket: komedi, komşu, tamir, kendini usta sanma
+mekan: oda_gunduz
+kanca: Babam bir video izledi, artık kendini elektrikçi sanıyor.
+[Adam|normal|dis] Komşu, kapı zilim bozuldu. Sen bu işlerden anlar mısın?
+[Baba|mutlu|dis] Anlamak ne kelime! Dün gece tam on dakikalık video izledim.
+[Adam|sasirmis|dis] On dakika mı? Elektrikçiler yıllarca okuyor ama.
+[Baba|normal|dis] Onlar yavaş öğreniyor. Ben videoyu iki kat hızda izledim.
+[Adam|dusunceli|dis] Yani aslında sen beş dakikalık bir ustasın.
+[Baba|kizgin|dis] Beş dakika az mı? Kırmızı kablo, mavi kablo, hepsini biliyorum.
+[Adam|korkmus|dis] Sigortayı kapattın değil mi? Önce o yapılır diye duydum.
+[Baba|dusunceli|dis] Sigorta... O kısım videonun sonundaydı galiba. Oraya gelmedim.
+[Adam|korkmus|dis] Dur dur! Dokunma! Önce videonun sonuna kadar izle!
+[Baba|mutlu|dis] Merak etme, ben içgüdüyle çalışırım. Hah, bağladım işte!
+[Adam|sasirmis|dis] Zil çalıştı ama... neden bütün apartmanın ışığı söndü?
+[Baba|dusunceli|ic] Video tam bu kısımda reklama girmişti zaten.
+[Baba|normal|dis] Bu normal. Zil çok güçlü olunca ışığı ödünç alıyor.
+[Adam|yorgun|dis] Tamam. Ben gidip gerçek bir elektrikçi çağırıyorum.
+[Baba|mutlu|dis] Çağır çağır. Ben de videoya yorum yazarım: sigortayı başa alın!
+son: sert
