@@ -6,6 +6,12 @@ Tek güncel kayıt dosyası. Her işlem, test sonucu ve hata buraya eklenir; kı
 ## >>> YENİ HESAP / YENİ OTURUM: ÖNCE `BlenderDeneme/YENI_HESAP_DEVIR.md` OKU (29 Kas 08:15) <<<
 Orada: çalışan her şey, hesap değişince yapılacaklar (masaüstü uygulaması, GitHub, ElevenLabs bağlayıcısı, günlük görevi yeni hesapta yeniden kurma + görev metni), açık işler.
 
+## 5 ARALIK 02:10 (yerel): GÜNLÜK GÖREV DURDU — görev metni eski, kanal yönü değişmiş
+- Ön denetim geçti: cihaz yanıt veriyor, youtube.json bağlı (altyazı izni yok), ElevenLabs Starter ~36.000 kredi kaldı.
+- Ama cihazdaki DURUM.md (5 Ara 00:48, bu depodan daha yeni) farklı yön gösteriyor: kanal İngilizce duygusal videolara geçmiş (v3/sahne3.py, toplu.ps1), günlük slot 22:00 TR dolu (bisiklet 5 Ara 22:00, mektup 6 Ara 03:00 zamanlı), kural "denetçi en az 8/10, token az harca". Görev ise eski sahne2 ile Türkçe komedi istiyor.
+- Kredi harcanmadı, video üretilmedi/yüklenmedi. Kullanıcıya soruldu: görev güncellensin mi (İngilizce/v3), kapatılsın mı, yoksa Türkçe komedi yine de mi?
+- NOT: bu depo 29 Kas'tan beri güncellenmemiş; güncel kayıt cihazda (`My project/DURUM.md`).
+
 ## 29 KASIM 16:40 (yerel): KULLANICI ELEŞTİRİSİ + İZLEYİCİ ARAŞTIRMASI + YAPILACAKLAR (SONRAKİ HESAP BURADAN DEVAM ETSİN)
 Kullanıcı ("Beş Dakikalık Usta"dan sonra): hep aynı oda, hep iki kişi ayakta konuşuyor, hareket kısıtlı → sıkıcı. Ne diyorsa onu YAPSIN (ışığı tamir ediyorsa görünsün), yürüsün/koşsun, bir şey anlatınca o olay canlansın. Sadece komik değil: korku, merak, eski dönem efsaneleri. İnsanların sevdiğini ARAŞTIR, global/viral ve YouTube'da en çok izlenenleri SÜREKLİ takip et. Kusurları yüklemeden ÖNCE fark et. Günlük yükleme DEVAM etsin (kullanıcı seçti).
 Araştırma: **BlenderDeneme/ARASTIRMA_IZLEYICI.md** (kaynaklı). Özet: (1) YouTube Temmuz 2026 kuralı: tekrarlayan/şablon içerik ve hikâyesiz rahatsız edici içerik para kazanamaz → bizim tek-oda-konuşma yapımız risk. (2) Anlatılan kurgu (korku, folklor, gizem) ve dizi/mikrodrama tutuyor. (3) İlk 2 sn kanca, 2–4 sn'de bir değişim, 35–50 sn, döngü sonu. (4) Türkiye: çocuk/aile içerikleri zirvede; korku/efsane Shorts öneriliyor.
