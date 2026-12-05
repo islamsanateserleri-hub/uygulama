@@ -6,6 +6,11 @@ Tek güncel kayıt dosyası. Her işlem, test sonucu ve hata buraya eklenir; kı
 ## >>> YENİ HESAP / YENİ OTURUM: ÖNCE `BlenderDeneme/YENI_HESAP_DEVIR.md` OKU (29 Kas 08:15) <<<
 Orada: çalışan her şey, hesap değişince yapılacaklar (masaüstü uygulaması, GitHub, ElevenLabs bağlayıcısı, günlük görevi yeni hesapta yeniden kurma + görev metni), açık işler.
 
+## 5 ARALIK 14:38 (yerel): GÜNLÜK GÖREV YİNE DURDU (2. kez, aynı neden)
+- Ön denetim geçti: cihaz yanıt veriyor, youtube.json bağlı, ElevenLabs ~31.300 kredi kaldı.
+- Cihazdaki DURUM.md (5 Ara 11:38) hâlâ İngilizce "100 video" projesini gösteriyor: Türkçe 2 video LİSTE DIŞI yapılmış, varsayılan dil İngilizce (ABD), yayın 15:00/03:00 TR zamanlı, cihazda kuyruk.ps1 Blender çizimi sürüyor. Görev metni değişmemiş (eski Türkçe komedi + sahne2).
+- Kredi harcanmadı, Blender başlatılmadı, video üretilmedi/yüklenmedi. Kullanıcıdan karar bekleniyor: görev kapatılsın mı, İngilizce akışa göre mi yazılsın.
+
 ## 5 ARALIK 02:10 (yerel): GÜNLÜK GÖREV DURDU — görev metni eski, kanal yönü değişmiş
 - Ön denetim geçti: cihaz yanıt veriyor, youtube.json bağlı (altyazı izni yok), ElevenLabs Starter ~36.000 kredi kaldı.
 - Ama cihazdaki DURUM.md (5 Ara 00:48, bu depodan daha yeni) farklı yön gösteriyor: kanal İngilizce duygusal videolara geçmiş (v3/sahne3.py, toplu.ps1), günlük slot 22:00 TR dolu (bisiklet 5 Ara 22:00, mektup 6 Ara 03:00 zamanlı), kural "denetçi en az 8/10, token az harca". Görev ise eski sahne2 ile Türkçe komedi istiyor.
