@@ -1,0 +1,22 @@
+// Komedi: Gizli Kedi (Anne + Baba, gece mutfak)
+baslik: Gizli Kedi
+etiket: komedi, aile, diyet, karıkoca
+mekan: oda_gece
+kanca: Gece ikide mutfakta bir hırsız vardı.
+[Anne|sasirmis|dis] Gece ikide mutfakta ne arıyorsun sen?
+[Baba|korkmus|dis] Hiç! Su içiyordum. Diyetteyim ya, bol su içiyorum.
+[Anne|dusunceli|dis] Su içiyordun... Peki elindeki çikolata ne?
+[Baba|sasirmis|dis] Hangi çikolata? Bu çikolata değil, bu... kanıt.
+[Anne|sasirmis|dis] Kanıt mı? Neyin kanıtı?
+[Baba|fisilti|dis] Evde bir kedi var. Her gece çikolata yiyor.
+[Anne|normal|dis] Bizim kedimiz yok ki.
+[Baba|dusunceli|dis] İşte! O yüzden bu kadar tehlikeli. Gizli kedi.
+[Anne|dusunceli|ic] On beş yıllık evliliğin özeti: gizli kedi.
+[Anne|normal|dis] Peki ağzının kenarındaki çikolata ne?
+[Baba|kizgin|dis] Kediyle boğuştum! Isırmaya çalıştı, ben de geri ısırdım.
+[Anne|sasirmis|dis] Kediyi mi ısırdın?
+[Baba|normal|dis] Kendimi savundum. Kanun bunu söylüyor.
+[Anne|mutlu|dis] Tamam. Yarın diyetisyene de bu kediyi anlatırsın.
+[Baba|korkmus|dis] Dur! Yarım çikolata senin. Kedi konusunu kapatalım.
+[Anne|mutlu|dis] Anlaştık. Hmm... Bu kedinin zevki iyiymiş.
+son: sert

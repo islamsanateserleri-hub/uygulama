@@ -1,0 +1,18 @@
+{
+ "Arda": {
+  "model": "Male_Child_01",
+  "cins": "m"
+ },
+ "Anne": {
+  "model": "Female_Adult_05",
+  "cins": "f"
+ },
+ "Baba": {
+  "model": "Male_Adult_05",
+  "cins": "m"
+ },
+ "Adam": {
+  "model": "Male_Adult_08",
+  "cins": "m"
+ }
+}
