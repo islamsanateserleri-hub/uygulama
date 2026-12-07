@@ -6,6 +6,10 @@ Tek güncel kayıt dosyası. Her işlem, test sonucu ve hata buraya eklenir; kı
 ## >>> YENİ HESAP / YENİ OTURUM: ÖNCE `BlenderDeneme/YENI_HESAP_DEVIR.md` OKU (29 Kas 08:15) <<<
 Orada: çalışan her şey, hesap değişince yapılacaklar (masaüstü uygulaması, GitHub, ElevenLabs bağlayıcısı, günlük görevi yeni hesapta yeniden kurma + görev metni), açık işler.
 
+## 7 ARALIK 14:38 (yerel): GÜNLÜK GÖREV 4. KEZ DURDU (değişiklik yok)
+- Cihaz yanıt veriyor. youtube.json (son değişiklik 6 Ara 07:31 TR) hâlâ yeni İngilizce anime kanalına bağlı; son yükleme a001_dance (6 Ara). Cihaz DURUM.md'de yeni karar yok. Görev metni hâlâ Türkçe sahne2 komedisi istiyor.
+- Kredi harcanmadı, Blender başlatılmadı, video üretilmedi/yüklenmedi. Kullanıcı görevi kapatmalı ya da yeni akışa göre yeniden yazmalı.
+
 ## 7 ARALIK 09:55 (yerel): GÜNLÜK GÖREV 3. KEZ DURDU (aynı neden, daha kesin)
 - Cihaz yanıt veriyor. Cihaz DURUM.md: 6 Ara 02:00'de Unity YouTube bağlantısı YENİ İngilizce anime kanalına (UClnBCPj9K0FiqwanXuakm-Q, "animeprogram") bağlandı; Türkçe eski videolar liste dışı. Görev hâlâ Türkçe 3D komediyi (sahne2) herkese açık yüklemek istiyor → yanlış kanala gider.
 - Kredi harcanmadı, Blender başlatılmadı, video üretilmedi/yüklenmedi. Kullanıcıya önerildi: bu günlük görevi kapatmak (ya da yeni anime akışına göre yeniden yazmak).
